@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
+<title>直播经营 · 交班与登记</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fa;color:#182741;font:14px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none}button:focus-visible,select:focus-visible{outline:3px solid #6896ea;outline-offset:2px}
+header{background:white;border-bottom:1px solid #e1e6ec}.wrap{max-width:1140px;padding:0 26px;margin:auto}.bar,.row,.title,.tabs{display:flex;align-items:center;gap:14px}.bar{height:70px;justify-content:space-between}.brand{font-size:17px;font-weight:700;letter-spacing:.02em;white-space:nowrap}.logo{color:#dd1732;font:bold 23px Arial;letter-spacing:-1px;margin-right:13px}.muted,small{color:#63718a}small{font-size:12px}.label{display:inline-block;background:#e9f6f1;color:#086952;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600}.warn{color:#93560d;background:#fff2d6}.blue{background:#e8efff;color:#2b519b}.title{justify-content:space-between;flex-wrap:wrap;padding:25px 0 18px}select{max-width:100%;background:white;border:1px solid #d6dde8;border-radius:9px;padding:9px 14px;font-size:17px;font-weight:650}.sub{font-size:12px;color:#61708b;margin-top:7px}.tabs{gap:30px;border-bottom:1px solid #dfe5eb;margin-bottom:20px}.tabs button{padding:10px 0;border-bottom:3px solid transparent;font-weight:600;color:#5d6c83}.tabs button[aria-current=true]{color:#174bb3;border-color:#255dc8}
+.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:17px}.card{border-radius:15px;background:white;border:1px solid #e1e6ee;padding:21px;min-width:0;margin-bottom:16px}.grid>.card{margin:0}.hero{background:#132f58;color:white;border:0;position:relative;overflow:hidden}.hero small{color:#bfd4ec}.hero .number{font-weight:640;font-size:clamp(26px,4.6vw,40px);letter-spacing:-1.2px;line-height:1.5}.statline{display:flex;gap:25px;margin:15px 0 2px}.statline b{display:block;font-size:18px}.mini{flex:1}.axis{display:flex;align-items:end;gap:8px;height:134px;margin-top:12px;background:repeating-linear-gradient(to top,#ffffff1b 0 1px,transparent 1px 33%)}.axis button{flex:1;height:100%;display:flex;align-items:center;justify-content:end;flex-direction:column;padding:0;min-width:0}.axis i{width:62%;max-width:38px;min-height:3px;background:#72ddc3;border-radius:4px 4px 0 0}.axis button[aria-pressed=true] i,.axis button:hover i{background:#fff}.axis span{font-size:11px;margin-top:6px;color:#d3e4ff}.detail{font-size:13px;margin:13px 0 0;color:#b8faeb;min-height:21px}.row{justify-content:space-between}.row>*{min-width:0}.sep{padding:14px 0;border-bottom:1px solid #edf0f5}.sep:last-child{border:none}h1,h2,h3,p{margin:0}h2{font-size:17px;letter-spacing:.01em}h3{font-size:14px}p{color:#5b6b83;margin-top:5px}.space{margin-top:17px}.action{color:#235aba;font-weight:600;padding:7px 0}.btn{background:#204fa7;color:white;padding:9px 16px;border-radius:8px;font-weight:600}.step{display:grid;grid-template-columns:24px auto minmax(50px,max-content);align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #edf0f5}.step:last-child{border:none}.step i{border-radius:50%;height:24px;width:24px;display:grid;place-items:center;background:#eff3fb;color:#3b5686;font-size:12px;font-weight:600;font-style:normal}.notice{padding:13px 16px;background:#fff5e2;color:#79460c;border-radius:10px;font-size:13px;margin-bottom:17px}.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.metric div{background:#f4f7fb;padding:12px;border-radius:10px}.metric strong{display:block;font-size:19px;line-height:1.3}.table{width:100%;display:block;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;margin-top:12px}td,th{padding:10px 13px;border-bottom:1px solid #edf0f5}th{font-size:12px;color:#55657d;background:#f4f7fb;font-weight:600}td:first-child{font-weight:600}td .label{white-space:nowrap}footer{padding:23px 0 38px;color:#627087;font-size:12px}.lead{font-size:16px;font-weight:650}.strip{height:9px;background:#ffffff22;border-radius:5px;overflow:hidden;margin:4px 0 10px}.strip i{display:block;background:#72ddc3;height:100%;border-radius:5px}.hero .row{margin-top:4px}.empty{padding:13px 0;color:#63718a}.dot{white-space:nowrap}.tagline{display:flex;gap:8px;align-items:center}.proof{margin-top:15px;background:#f1f5fb;padding:15px;border-radius:9px}.card .sub{line-height:1.75}.metric strong{overflow-wrap:anywhere}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:13px}.wrap{padding:0 15px}.bar{height:59px}.brand{font-size:15px}.logo{font-size:21px;margin-right:8px}.bar .muted{display:none}.title{padding:16px 0 8px;gap:8px}.tabs{gap:0;justify-content:space-between;margin-bottom:13px}.tabs button{font-size:13px}.card{padding:16px;border-radius:12px;margin-bottom:13px}select{font-size:16px;padding:8px}.hero .number{font-size:32px}.statline{gap:12px}.statline b{font-size:16px}.metric{gap:6px}.metric div{padding:9px}.metric strong{font-size:16px}.step{padding:10px 0}.axis{height:104px}.space{margin-top:13px}.lead{font-size:15px}.hide-sm{display:none}.notice{font-size:12px;padding:11px 13px}.title>div{width:100%}.label{padding:3px 7px}.tagline{gap:4px}td,th{padding:9px 11px}.table{scrollbar-width:thin}.row{gap:8px}h2{font-size:16px}.card p{font-size:13px}}
+</style></head><body>
+<header><div class="wrap bar"><div class="brand"><span class="logo">TCL</span>直播经营工作台</div><div class="tagline"><span class="muted">抖音 · 北京时间</span><span class="label blue">只读版本</span></div></div></header>
+<main class="wrap">
+<div class="title"><div><select id="room" aria-label="选择直播间"></select><div class="sub" id="stamp"></div></div><span id="mode"></span></div>
+<nav class="tabs" id="nav"></nav><div id="pane"></div><footer>本页只展示导入时的快照。没有启动定时任务，也不向外发送数据。<br>FS · 直播经营联动 / 02</footer>
+</main>
+<script id="data" type="application/json">__ROOM_PAYLOAD__</script><script>
+const data=JSON.parse(document.querySelector('#data').textContent), $=id=>document.getElementById(id);
+const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=x=>x==null?'—':'¥'+Number(x).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dt=x=>x?esc(x.slice(5,16).replace('T',' ')):'待核';
+const time=x=>x?esc(x.slice(11,16)):'—';
+const dur=x=>x==null?'—':(Math.floor(x/3600)?Math.floor(x/3600)+'时':'')+Math.floor(x%3600/60)+'分'+(x%60?x%60+'秒':'');
+const pill=(x,c='')=>'<span class="label '+c+'">'+esc(x)+'</span>';
+const row=(left,right)=>'<div class="row sep"><div>'+left+'</div><div class="dot">'+right+'</div></div>';
+const card=(title,body)=>'<section class="card"><h2>'+esc(title)+'</h2>'+body+'</section>';
+const btn=(x,t)=>'<button class="action" data-tab="'+x+'">'+esc(t)+' →</button>';
+const notice=t=>'<div class="notice">'+esc(t)+'</div>';
+const table=(hs,rows)=>rows.length?'<div class="table"><table><thead><tr>'+hs.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="empty">当前没有可展示的记录</p>';
+const metric=items=>'<div class="metric">'+items.map(([n,v])=>'<div><small>'+esc(n)+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div>';
+const tabs=['经营概览','换班登记','排班跟进','来源与权限'];
+let tab=0,room=0,chosen=-1;
+$('room').innerHTML=data.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('');
+$('room').onchange=e=>{room=Number(e.target.value);chosen=-1;render()};
+function graph(items){
+ const closed=items.filter(x=>x.end),latest=items.find(x=>!x.end),days={};
+ closed.forEach(x=>{let d=x.start.slice(5,10);days[d]=(days[d]||0)+Math.round(Number(x.gmv)*100)});
+ const keys=Object.keys(days).sort(),max=Math.max(...Object.values(days),1),i=chosen<0?keys.length-1:chosen;
+ return '<section class="card hero"><small>已结束场次成交额 · 按开播日</small><div class="number">'+money(Object.values(days).reduce((a,b)=>a+b,0)/100)+'</div><div class="statline">'+[['已结束',closed.length+' 场'],['其中跨日',closed.filter(x=>x.start.slice(0,10)!==x.end.slice(0,10)).length+' 场'],['明细时长',dur(closed.reduce((v,x)=>v+x.seconds,0))]].map(([a,b])=>'<div class="mini"><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div><div class="axis">'+keys.map((k,j)=>'<button aria-label="'+k+' 开播日成交" data-day="'+j+'" aria-pressed="'+(i===j)+'"><i style="height:'+Math.max(3,days[k]*78/max)+'%"></i><span>'+k.replace('-','/')+'</span></button>').join('')+'</div><div class="detail" aria-live="polite">'+keys[i]+' 开播 · '+money(days[keys[i]]/100)+'　点柱子切日</div></section>';
+}
+function process(g){
+ const arc=g.kind==='archive',sim=g.kind==='synthetic',rows=g.rows;
+ const ok=rows.filter(x=>x.status==='VERIFIED').length;
+ const list=[
+ ['飞书排班',arc?'只有引擎计划，房间未绑定':('已比较排班版本 '+g.revision),arc?'待核':'已读'],
+ ['巨量百应',arc?'百应明细和罗盘趋势已回放':g.records.length+' 个场次事件',arc?'历史':sim?'模拟':'已读'],
+ ['实际交班',arc?'经营登记时间不能代替实交':rows.filter(x=>x.actual_seconds!=null).length+' 段有实交依据',arc||rows.some(x=>x.actual_seconds==null)?'待核':'已核'],
+ ['飞书登记',sim?ok+' 行在模拟表回读，真实写入 0 次':'只生成待填记录，未获试写授权',sim?'模拟':'未写入']];
+ return card('从排班到登记',list.map(([a,b,c],i)=>'<div class="step"><i>'+(i+1)+'</i><div><b>'+a+'</b><div class="sub">'+esc(b)+'</div></div>'+pill(c,['待核','未写入'].includes(c)?'warn':['历史','模拟'].includes(c)?'blue':'')+'</div>').join('')+btn(3,'查看接入条件'));
+}
+function overview(g){
+ if(g.kind==='archive'){
+ const latest=g.records.find(x=>!x.end);
+ return '<div class="grid">'+graph(g.records)+process(g)+'</div><div class="space"></div>'+
+ card('最后一场 · 历史快照',row('<b>'+esc(latest.id)+'　'+dt(latest.start)+' 开播</b><p>档案未见下播，已从完场合计中排除。</p>',pill('下播待核','warn'))+metric([['快照成交',money(latest.gmv)],['观看人数',latest.viewers],['新增粉丝',latest.fans]])+'<p>这组值只说明当时的页面显示。没有本次实时读数。</p>')+
+ card('需要跟进',row('经营登记时段 · '+g.windows.length+' 个',btn(1,'看缺项'))+row('未绑定排班 · '+g.plans.length+' 段',btn(2,'查计划'))+row('最后 3 分钟缺报，跨日终值未确认',btn(3,'核来源')))+
+ card('场次明细',table(['场次','开播','下播','完场成交','明细时长','增粉'],g.records.map(x=>[esc(x.id),dt(x.start),dt(x.end),money(x.end?x.gmv:null),x.end?dur(x.seconds):'—',x.end?esc(x.fans):'—'])));
+ }
+ const r=g.rows.find(x=>x.role==='主播'&&x.sessions.length>1&&x.on_air_seconds!=null)||g.rows.find(x=>x.role==='主播');
+ const bars=r?[['计划',r.planned_seconds],['实交',r.actual_seconds],['在播',r.on_air_seconds]]:[];
+ const max=Math.max(...bars.map(b=>b[1]),1);
+ const hero='<section class="hero card"><small>交班核对 · '+esc(r?.person_key)+'</small><div class="number">'+money(r?.gmv)+'</div><small>个人成交 · '+(r?.sessions?.length||0)+' 场分别求差</small><div class="space"></div>'+bars.map(([a,b])=>'<div class="row">'+a+'<b>'+dur(b)+'</b></div><div class="strip"><i style="width:'+(b==null?0:b*100/max)+'%"></i></div>').join('')+'<div class="detail">'+(r?.actual_seconds!=null&&r?.on_air_seconds!=null?'实交期间未播 '+dur(r.actual_seconds-r.on_air_seconds):'缺少依据时留空')+'</div></section>';
+ return '<div class="grid">'+hero+process(g)+'</div><div class="space"></div>'+card('登记结果',g.kind==='synthetic'?metric([['模拟填入',g.cells+' 格'],['重复运行新增',g.again+' 格'],['缺值保留空白',g.missing+' 格']]):'<p>尚未写入远程表格。</p>')+registration(g)+plan(g);
+}
+function registration(g){
+ if(g.kind==='archive')return notice('以下时间只用于回查历史登记。缺少实际交接确认，个人时长和销售额保持空白。')+card('待核的经营窗口',table(['原行','场次','参考开始','参考结束','个人成绩'],g.windows.map(w=>[esc(w.row),esc(w.id),dt(w.a),dt(w.b),pill('待实交','warn')])));
+ return card('逐班核对',g.rows.map(r=>'<div class="sep"><div class="row"><b>'+esc(r.person_key)+' · '+esc(r.role)+'</b>'+pill(r.blocked.includes('PERSON_OVERLAP')?'同人撞班，暂停登记':r.blocked.includes('HOST_OVERLAP')?'主播重叠，暂停登记':r.blocked.length?'证据冲突或缺失':r.status==='VERIFIED'?'模拟回读':'仅预览',r.blocked.length?'warn':'blue')+'</div><p>计划 '+dt(r.planned_start)+' — '+dt(r.planned_end)+'</p>'+metric([['计划',dur(r.planned_seconds)],['实交',dur(r.actual_seconds)],['在播',r.role==='助播'?'不适用':dur(r.on_air_seconds)]])+(r.role==='主播'?'<p>成交 '+money(r.gmv)+'　增粉 '+esc(r.followers)+'　消耗 '+money(r.spend)+'</p>':'<p>助播只核工时，不分摊主播成绩。</p>')+'</div>').join('')+'<p>“—” 表示缺少可用证据，明确为零的读数按零保留。</p>');
+}
+function plan(g){
+ if(g.kind==='archive')return notice('以下是未绑定的计划档案。不能据此认定实际出勤，场控按助播显示。')+card('归档计划 · 单独核对',table(['代号','岗位','计划上班','计划下班','时长'],g.plans.map(p=>[esc(p.person_key),esc(p.role),dt(p.planned_start),dt(p.planned_end),dur(p.planned_seconds)])));
+ const desc=x=>x?esc(x.person_key)+' '+(x.role==='host'?'主播':'助播')+' '+dt(x.planned_start)+'–'+dt(x.planned_end):'无';
+ return card('当日计划与未结班次',g.follow.map(x=>row('<b>'+esc(x.person)+' · '+esc(x.role)+'</b><p>'+dt(x.start)+' — '+dt(x.end)+'</p>',pill(x.status,x.status.includes('核对')||x.status.includes('待')?'warn':'blue'))).join('')||'<p>本批范围内没有当日计划或待核旧班，请检查日期和排班覆盖范围。</p>')+
+ card('排班跟进 · 版本 '+g.revision,'<p>保留上次版本并比较换人、时间、岗位、新增和撤销。以下为最近变动。换人或撤销时核对旧记录，不自动删除。</p>'+g.changes.map(x=>'<div class="sep">'+pill(x.kind,'blue')+'　版本 '+esc(x.revision)+'<p>原　'+desc(x.before)+'</p><p>现　'+desc(x.after)+'</p></div>').join('')+(!g.changes.length?'<p>尚无变动记录。</p>':''))+
+ card('计划冲突',g.rows.some(x=>x.plan_alerts.length)?'<p>同一人员或主播班次重叠，请核对。实际仍须独立确认。</p>':'<p>本批次未发现重叠。当前没有后台定时巡检。</p>');
+}
+function checks(g){return card('新增直播间，先核实这五项',[
+ ['店铺与房间','账号、稳定房间标识、工作点、归属及有效期必须匹配。'],
+ ['排班表与岗位','表、页签、范围、日期和列头已核准，人员使用同一内部代号。'],
+ ['实际交接','每次接班与离岗都需独立时间与凭证。变更计划不代表实际换人。'],
+ ['百应与罗盘','同场精确累计做差，重开另算。趋势只作对照，消耗另核千川权限。'],
+ ['飞书测试副本','预留行、指定列、公式保护、写入权限和回读权限都确认后才可试写。']
+ ].map(([a,b],i)=>'<div class="sep"><h3>'+(i+1)+'　'+a+'</h3><p>'+b+'</p></div>').join(''))+
+ card('每日跟进方案','<p>每天开播前读当天排班，同时复查昨日跨日班次。改班后保留版本差异；交班时核对累计，收播后再核终值。下一业务日只补已确认的空格。</p><div class="proof">当前状态　定时关闭 · 远程写入关闭<br>本页不会触发抓取、授权或正式登记。</div>');}
+function render(){
+ const g=data[room],arc=g.kind==='archive',sim=g.kind==='synthetic';
+ $('stamp').textContent='数据截至 '+g.asof.slice(0,16).replace('T',' ')+' · 北京时间';
+ $('mode').innerHTML=pill(arc?'真实历史 · 非实时':sim?'模拟数据 · 未连真实飞书':g.kind==='historical'?'授权历史副本':'授权观测快照',sim?'warn':'blue');
+ $('nav').innerHTML=tabs.map((t,i)=>'<button aria-current="'+(i===tab)+'" data-tab="'+i+'">'+t+'</button>').join('');
+ $('pane').innerHTML=[overview,registration,plan,checks][tab](g)
+}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.tab!=null){tab=Number(b.dataset.tab);render();window.scrollTo(0,0)}else if(b.dataset.day!=null){chosen=Number(b.dataset.day);render();document.querySelector('[data-day="'+chosen+'"]').focus({preventScroll:true})}});
+render()
+</script></body></html>

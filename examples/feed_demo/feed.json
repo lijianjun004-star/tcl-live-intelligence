@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "mode": "synthetic",
+  "as_of": "2032-05-01T01:30:00+08:00",
+  "read_approved": true,
+  "approval_ref": "demo:approved",
+  "batch_ref": "demo:batch1",
+  "shop": "DEMO_S",
+  "account": "DEMO_A",
+  "room": "DEMO_R",
+  "coverage": {
+    "shop": "DEMO_S",
+    "room": "DEMO_R",
+    "account": "DEMO_A",
+    "source": "buyin_detail",
+    "complete": true,
+    "start": "2032-04-30T21:00:00+08:00",
+    "through": "2032-05-01T01:00:00+08:00",
+    "session_ids": [
+      "first",
+      "restart"
+    ],
+    "ref": "demo:all"
+  },
+  "channels": [
+    {
+      "shop": "DEMO_S",
+      "room": "DEMO_R",
+      "account": "DEMO_A",
+      "metric": "gmv",
+      "unit": "元",
+      "source": "buyin_detail",
+      "measure_ref": "demo:gmv",
+      "scope": "session_cumulative"
+    },
+    {
+      "shop": "DEMO_S",
+      "room": "DEMO_R",
+      "account": "DEMO_A",
+      "metric": "followers",
+      "unit": "人",
+      "source": "compass",
+      "measure_ref": "demo:followers",
+      "scope": "session_cumulative"
+    },
+    {
+      "shop": "DEMO_S",
+      "room": "DEMO_R",
+      "account": "DEMO_A",
+      "metric": "spend",
+      "unit": "元",
+      "source": "qianchuan",
+      "measure_ref": "demo:spend",
+      "scope": "session_cumulative"
+    }
+  ],
+  "exports": {
+    "sessions": {
+      "read_approved": true,
+      "approval_ref": "demo:sessions",
+      "sha256": "4518d599b3ec9d6f994bb92e86a34437a8d94ab029e53571bd50889cdaf95a24",
+      "columns": {
+        "shop": "店标识",
+        "room": "房间标识",
+        "account": "账号标识",
+        "source": "来源",
+        "session": "场次标识",
+        "precision": "时间精度",
+        "start": "开播时间",
+        "end": "下播时间",
+        "open_ref": "开播证据",
+        "close_ref": "下播证据"
+      }
+    },
+    "observations": {
+      "read_approved": true,
+      "approval_ref": "demo:observations",
+      "sha256": "a6235c6d3deaa939c8d4b7696a083a2e71a6f18816a26aafa682b308e3805eb8",
+      "columns": {
+        "shop": "店标识",
+        "room": "房间标识",
+        "account": "账号标识",
+        "metric": "指标",
+        "unit": "单位",
+        "source": "来源",
+        "scope": "口径",
+        "session": "场次标识",
+        "kind": "采集类型",
+        "s": "统计截至",
+        "c": "采集完成",
+        "d": "实际展示",
+        "precision": "时间精度",
+        "boundary_basis": "读数性质",
+        "value": "累计值",
+        "evidence": "读数凭证"
+      }
+    }
+  }
+}

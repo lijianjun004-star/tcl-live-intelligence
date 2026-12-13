@@ -2,6 +2,12 @@
 
 给排班员和复核人用的离线工具。本仓库仅有程序和模拟样本。没有真实员工、业务输入、线上试表或定时任务。请勿在公开仓库、Issue、Pages、Codespaces 终端输出或 Actions 中放业务数据。
 
+## 新增每日跟进
+
+[打开操作手册](DAILY.md) · [经营来源](FEED.md) · [飞书登记演练](FEISHU.md)
+
+运行 `python3 -B demo_day.py /tmp/fake-day`，在输出目录打开演练看板。只用合成样本。
+
 ## 在 Codespaces 或本机复验
 打开本分支的终端，用 Python 3.11+、Node.js 20+ 和 Bash 运行，无需安装依赖。
 

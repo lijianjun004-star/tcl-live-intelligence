@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "mode": "synthetic",
+  "write_allowed": false,
+  "rooms": [
+    {
+      "input": "one-room.synthetic.json",
+      "approved_binding": "a52cb963e8e9eb68e310a2bd5a561d38b513ef15cd00590db44e4a6da422bfff"
+    }
+  ]
+}

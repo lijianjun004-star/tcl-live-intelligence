@@ -1,0 +1,3 @@
+﻿店标识,房间标识,账号标识,来源,场次标识,时间精度,开播时间,下播时间,开播证据,下播证据
+DEMO_S,DEMO_R,DEMO_A,buyin_detail,first,second,2032-04-30T21:00:00+08:00,2032-04-30T22:40:00+08:00,first:open,first:closed
+DEMO_S,DEMO_R,DEMO_A,buyin_detail,restart,second,2032-04-30T22:50:00+08:00,2032-05-01T01:00:00+08:00,restart:open,restart:closed

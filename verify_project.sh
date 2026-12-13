@@ -21,4 +21,11 @@ python3 -B tests/independent_link.py .
 python3 -B tests/independent_time.py .
 python3 -B -m unittest discover -s tests -p "test_exports.py" -v
 node tests/ui_smoke.cjs
+python3 -B -m unittest -v test_sales_feed test_feishu_target test_safety_gate test_daily
+scratch="$(mktemp -d)"
+trap 'rm -rf -- "$scratch"' EXIT
+python3 -B demo_day.py "$scratch/out"
+for pass in first replay; do
+  python3 -B daily.py --config examples/day.synthetic.json --state "$scratch/state.db" --out "$scratch/$pass"
+done
 printf 'PASS | synthetic data only | no writeback | no deployment\n'
