@@ -1,5 +1,6 @@
 # 直播换班核算 · P03.1 候选
 
+[单间运营登录与读取入口](OPERATOR.md) · 运行 `python3 -B operator_bridge.py --open`
 给排班员和复核人用的离线工具。本仓库仅有程序和模拟样本。没有真实员工、业务输入、线上试表或定时任务。请勿在公开仓库、Issue、Pages、Codespaces 终端输出或 Actions 中放业务数据。
 
 ## 新增每日跟进

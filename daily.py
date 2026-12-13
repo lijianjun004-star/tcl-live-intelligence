@@ -177,11 +177,14 @@ def checked_path(root,name):
     require(p.is_relative_to(root.resolve()),"OUTSIDE_SOURCE")
     return p
 
-def resolve(source,online=False):
+def resolve(source,online=False,*,reader=None,expected_pin=None):
     cfg=text_json(source)
     require(cfg.get("version")==1 and cfg.get("write_allowed") is False,"NO_PRODUCTION")
     entries=[]
     require(cfg["mode"]=="synthetic" or len(cfg["rooms"])==1,"ONE_APPROVED_ROOM_ONLY")
+    if expected_pin is not None:
+        require(len(cfg["rooms"])==1 and cfg["rooms"][0]["approved_binding"]==expected_pin
+                and cfg["mode"]!="synthetic","RECONFIRM_BINDING")
     for spec in cfg["rooms"]:
         p=checked_path(source.parent,spec["input"])
         doc=text_json(p)
@@ -199,7 +202,7 @@ def resolve(source,online=False):
         snapshot=None
         if "roster" not in doc:
             require(online and cfg["mode"]!="synthetic","READ_NOT_APPROVED")
-            snapshot=fetch_sheet(b["sheet"])
+            snapshot=(reader or fetch_sheet)(b["sheet"])
         entries.append(dict(doc=doc,online=snapshot,approved_binding=spec["approved_binding"]))
     return entries,cfg["mode"]
 

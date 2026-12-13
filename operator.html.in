@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直播经营 · 运营工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#162c45}button,a,summary{font:inherit;cursor:pointer}button,a{color:inherit;text-decoration:none}button{border:0;background:none;padding:0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e19b15;outline-offset:4px}header{background:white;border-bottom:1px solid #dae3ec}main,.bar{margin:auto;max-width:1050px;padding:0 25px}.bar,.row,.title{display:flex;align-items:center;justify-content:space-between;gap:12px}.bar{height:65px;font-weight:700}.logo{font-size:23px;color:#d01d37;letter-spacing:-1px;margin-right:14px}.tag{font-size:12px;font-weight:600;color:#245993;background:#eaf2ff;padding:5px 9px;border-radius:6px;white-space:nowrap}.hero{margin:26px 0 24px;border-radius:18px;color:white;background:#122f50;padding:26px 30px}.hero p{color:#c1d4ed;margin:5px 0 18px}.hero small{font-weight:600;color:#71e3c2;letter-spacing:1px}h1{font-size:27px;margin:7px 0 4px;line-height:1.35}h2{font-size:19px;margin:0}h3{font-size:16px;margin:0}p{font-size:14px;color:#536982;line-height:1.6;margin:7px 0}.primary,.line,.source a,.quiet{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;min-height:44px;padding:8px 17px;font-weight:600;font-size:14px}.primary{background:#99f5db;color:#123c3e}.line{color:white;border:1px solid #7794b6}.buttons{display:flex;gap:10px;flex-wrap:wrap}button:hover,a:hover{filter:brightness(.94)}button:disabled{opacity:.63}.cards,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 24px}.source,.box{background:white;border-radius:14px;border:1px solid #dbe3ef;padding:21px}.source a,.quiet{color:#1252b8;background:#eaf2ff;padding:7px 12px}.title{justify-content:flex-start}.mark{width:40px;height:40px;display:grid;place-items:center;background:var(--tone);color:white;font-size:19px;font-weight:bold;border-radius:11px}.source p{margin:11px 0}.source small,.muted,footer{font-size:13px;color:#556b85}summary{color:#1252b8;padding:8px 0;font-size:14px}.box{margin:0 0 18px}.tip{padding:13px 14px;background:#fff3dd;color:#774112;border-radius:10px;margin-top:12px;font-size:14px}.status{color:#344f70;font-size:14px;padding:12px 0;border-bottom:1px solid #e5ebf3}.status:last-child{border:0}.result{scroll-margin-top:15px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.tiles div{border-radius:9px;background:#f1f5fa;padding:12px;color:#536982;font-size:13px}.tiles b{display:block;color:#123458;font-size:20px;font-variant-numeric:tabular-nums}.list{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}.list span{flex:auto;min-width:105px}.list b{display:block;color:#193755}.status strong{color:#142e4b;font-size:15px}.step{display:flex;align-items:center;gap:12px}.badge{font-size:12px;padding:3px 8px;color:#176550;background:#dff7ee;border-radius:5px}.x{margin-right:6px}footer{text-align:center;padding:15px 0 34px}.box h2{margin-bottom:9px}.small{font-size:12px;color:#c1d4ed;margin-top:15px}#links{scroll-margin-top:20px}.source .sub{font-size:12px;color:#62758b}.arr{margin-left:8px}summary::marker{color:#3473bc}#intro{max-width:670px}
+@media(max-width:690px){main,.bar{padding:0 14px}.bar{height:58px}.logo{font-size:20px;margin-right:8px}.hero{padding:20px;margin:15px 0 18px}.cards,.cols{grid-template-columns:1fr;gap:10px}h1{font-size:22px}h2{font-size:17px}.box,.source{padding:16px}.primary,.line{padding:8px 12px;flex:1;white-space:nowrap}.hero p{font-size:13px}.tiles div{padding:10px 8px}.tiles b{font-size:17px}.tag{font-size:11px}.logo+span{font-size:15px}.source a{font-size:13px}.mark{width:34px;height:34px}.title{gap:8px}.subtitle{display:none}.row{gap:6px}.cards{margin-bottom:18px}}
+</style></head><body><header><div class="bar"><div><b class="logo">TCL</b><span>直播经营工作台</span></div><span class="tag">运营端 · 只读试点</span></div></header>
+<main>
+<section class="hero"><small>抖音　/　单直播间</small><h1 id="name">家电官方旗舰店</h1><p id="intro">先在官方后台用本人账号登录，再回到这里读取已授权数据。登录页面与程序权限分开核对。</p>
+<div class="buttons"><button id="read" class="primary">检查并读取</button><button id="demo" class="line">演练一次换班</button></div><div id="hint" class="small"></div></section>
+<div id="result" aria-live="polite" class="result"></div>
+<div class="row" id="links"><h2>官方登录入口</h2><span class="muted">在新窗口打开 ↗</span></div>
+<div class="cards" id="cards"></div>
+<section class="box" id="status"><h2>程序连接状态</h2><div id="states"></div><details><summary>登录后为什么还没数据？</summary><p>官方后台只对登录者显示数据。程序要另外取得飞书只读权限和经批准的经营来源，才能读取。请勿把密码、验证码或浏览器登录信息提交给任何人。</p><p>飞书使用本机官方客户端授权，读取批准的工作表范围。百应、罗盘和千川当前接收经过核对的导出批次。网页不会自动读取其他标签页。</p></details></section>
+<div id="history"></div>
+<section class="box"><h2>交班时核对三件事</h2><p>① 看排班版本，核对房间、主播、助播和跨日班次。场控按助播核对。</p><p>② 记下实际交接时刻和对应场号。重开另起一场，同一场跨日不断开。</p><p>③ 核对每次交班的累计值。缺数据留空，无法核实的班次不登记。助播不重复计算销售额。</p></section>
+<footer>北京时间　·　未写入飞书　·　未开启定时任务</footer></main>
+<script type="application/json" id="init">__INITIAL__</script><script>
+const $=id=>document.getElementById(id),init=JSON.parse($('init').textContent);
+const esc=x=>String(x??'—').replace(/[&<>"']/g,k=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&#39;','"':'&quot;'}[k]));
+const links=[
+ ['飞','飞书','排班与交接','#1479d5','https://my.feishu.cn/drive/home/','进入云文档，打开已授权的排班表。','核对店铺工作点、业务日、主播和场控列。确认是家电店，别套用电视机店的排班。'],
+ ['百','巨量百应','开播与下播','#18283c','https://buyin.jinritemai.com/dashboard/live/control','经营 → 直播明细 → 直播间明细','先核账号和房间。取场号、开关播时间、成交和增粉。重开时保留新场号。'],
+ ['罗','电商罗盘','经营明细','#315ddb','https://compass.jinritemai.com/','直播 → 直播明细 → 详情或大屏','在播看大屏，完场看详情。区分累计值和分钟趋势，记录统计截至时刻。'],
+ ['千','巨量千川','投放消耗 · 选用','#087a72','https://qianchuan.jinritemai.com/','核对投放账户与直播间的对应关系。','核对实际消耗的范围和统计时刻。没有投放权限时保持空白，不按零处理。']
+];
+$('cards').innerHTML=links.map(([m,t,s,c,u,path,more])=>'<article class="source"><div class="row"><div class="title"><div class="mark" style="--tone:'+c+'">'+m+'</div><div><h3>'+t+'</h3><div class="sub">'+s+'</div></div></div><a href="'+u+'" target="_blank" rel="noopener noreferrer" aria-label="打开'+t+'官方页面">去登录<span class="arr">↗</span></a></div><p>'+path+'</p><details><summary>核对字段</summary><p>'+more+'</p><small>'+new URL(u).hostname+'</small></details></article>').join('');
+const tiles=a=>'<div class="tiles">'+a.map(([n,v])=>'<div>'+esc(n)+'<b>'+esc(v)+'</b></div>').join('')+'</div>';
+const time=x=>x==null?'—':Math.floor(x/60)+' 分'+(x%60?x%60+' 秒':'');
+const row=(l,v)=>'<div class="status row"><strong>'+esc(l)+'</strong><span>'+esc(v)+'</span></div>';
+function states(w){
+ $('states').innerHTML=row('飞书排班',w?(w.read?'已读取批准范围':'已读授权副本'):'未验证')+row('经营数据',w?'已读入批次 · 非实时':'待接授权数据源')+row('OpenAI · 练播房 R24','未调用')+row('飞书自动登记','关闭');
+}
+states(null);
+$('hint').textContent=init.offline?'离线导览 · 可查看路径和演练，无法连接本机服务':init.configured?'已加载单间配置 · 等待读取核验':'尚未绑定正式数据 · 可先演练';
+if(init.archive){
+ const h=init.archive;
+ $('name').textContent=h.label;
+ $('history').innerHTML='<section class="box"><div class="row"><h2>历史核对记录</h2><span class="tag">非实时</span></div><p>截至 '+esc(h.asof)+'</p>'+tiles([['历史场次',h.n],['已结束',h.closed],['待核时段',h.pending]])+'<p>还有 '+esc(h.plans)+' 段计划未绑定直播间，不能作为个人实交记录。</p></section>';
+}
+const errors={MISSING_MAPPING:'尚未绑定家电店正式排班和经营数据源。',READ_FIRST:'请先读取授权批次。',LARK_READ_FAILED:'飞书读取失败，请核对官方客户端授权和表格权限。',STALE_BATCH:'收到旧批次，已停止。',RECONFIRM_BINDING:'房间或排班配置变动，请重新核准。',OFFLINE:'当前打开的是离线导览。正式读取需在运营电脑启动本机服务。'};
+const labels={BLOCKED:'冲突或证据缺失',HANDOVER_REVIEW:'实交待核',PLAN_REVIEW:'计划待核',AIR_REVIEW:'在播待核',GMV_REVIEW:'成交待核',SPEND_REVIEW:'消耗待核',FOLLOWERS_REVIEW:'增粉待核',EVIDENCE_REVIEW:'证据待核',ASSISTANT_CREDIT:'助播分账异常'};
+function show(v){
+ const sim=v.mode==='synthetic',w=v.workflow,s=v.summary;
+ if(!sim)states(w);
+ $('result').innerHTML='<section class="box"><div class="row"><h2>'+(sim?'换班演练':'授权批次核对')+'</h2><span class="tag">'+(sim?'模拟数据':v.mode==='historical'?'历史数据':'授权快照')+'</span></div><p>截至 '+esc(v.cutoff.slice(0,16).replace('T',' '))+' · 非实时</p>'+tiles([['主播班次',s.host_count],['助播班次',s.assistant_count],['待复核',s.review_count]])+
+ '<p>本批主播成交合计 '+esc(s.gmv==null?'—':'¥'+s.gmv)+'　增粉 '+esc(s.followers)+'　消耗 '+esc(s.spend)+'</p>'+
+ v.shifts.map(r=>'<div class="status"><div class="row"><strong>第 '+esc(r.ordinal)+' 条 · '+esc(r.role)+'</strong><span>'+esc(r.review.map(x=>labels[x]).join('、')||'已核')+'</span></div><div class="list">'+[['计划',time(r.planned_seconds)],['实交',time(r.actual_seconds)],['在播',r.role==='助播'?'不适用':time(r.on_air_seconds)]].map(([n,t])=>'<span>'+n+'<b>'+esc(t)+'</b></span>').join('')+'</div></div>').join('')+
+ '<div class="tip">'+(sim?'模拟填入 '+esc(w.mock_cells)+' 格，重跑新增 '+esc(w.mock_repeat)+' 格。':'已比较排班，发现 '+esc(w.revisions)+' 项变动。')+' 真实写入 0 格。</div><details><summary>查看供模型复核的内容</summary><p>仅提供本批序号及异常类型。没有发送姓名、经营数字或原表。当前未调用模型。</p>'+
+ (v.shifts.filter(r=>r.review.length).map(r=>row('第 '+r.ordinal+' 条',r.review.map(x=>labels[x]).join('、'))).join('')||'无异常')+'</details><button class="quiet" id="close">收起结果</button></section>';
+ $('close').onclick=()=>{$('result').innerHTML='';$('read').focus()};
+}
+async function run(action){
+ $('demo').disabled=$('read').disabled=true;
+ if(action==='read')states(null);
+ $('result').innerHTML='<div class="box">正在核对本批数据…</div>';
+ try{
+   if(init.offline){if(action!=='demo')throw Error('OFFLINE');show(init.sample)}
+   else{
+    const res=await fetch('/api/'+action,{method:'POST',headers:{'X-Pilot':'read-only'},body:''});
+    const v=await res.json();if(!res.ok)throw Error(v.error);show(v);
+   }
+ }catch(e){$('result').innerHTML='<section class="box"><h2>读取未完成</h2><p>'+esc(errors[e.message]||'未能核对数据来源，请检查授权、表头、房间和批次。')+'</p><p>未写入任何表格。</p><a href="#status" class="quiet">查看连接状态</a></section>'}
+ finally{$('demo').disabled=$('read').disabled=false;$('result').scrollIntoView({block:'start'})}
+}
+$('read').onclick=()=>run('read');$('demo').onclick=()=>run('demo');
+</script></body></html>

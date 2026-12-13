@@ -22,6 +22,7 @@ python3 -B tests/independent_time.py .
 python3 -B -m unittest discover -s tests -p "test_exports.py" -v
 node tests/ui_smoke.cjs
 python3 -B -m unittest -v test_sales_feed test_feishu_target test_safety_gate test_daily
+python3 -B -m unittest -v test_operator_bridge test_model_view
 scratch="$(mktemp -d)"
 trap 'rm -rf -- "$scratch"' EXIT
 python3 -B demo_day.py "$scratch/out"
