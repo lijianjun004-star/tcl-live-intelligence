@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>直播经营 · 运营工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#162c45}button,a,summary{font:inherit;cursor:pointer}button,a{color:inherit;text-decoration:none}button{border:0;background:none;padding:0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e19b15;outline-offset:4px}header{background:white;border-bottom:1px solid #dae3ec}main,.bar{margin:auto;max-width:1050px;padding:0 25px}.bar,.row,.title{display:flex;align-items:center;justify-content:space-between;gap:12px}.bar{height:65px;font-weight:700}.logo{font-size:23px;color:#d01d37;letter-spacing:-1px;margin-right:14px}.tag{font-size:12px;font-weight:600;color:#245993;background:#eaf2ff;padding:5px 9px;border-radius:6px;white-space:nowrap}.hero{margin:26px 0 24px;border-radius:18px;color:white;background:#122f50;padding:26px 30px}.hero p{color:#c1d4ed;margin:5px 0 18px}.hero small{font-weight:600;color:#71e3c2;letter-spacing:1px}h1{font-size:27px;margin:7px 0 4px;line-height:1.35}h2{font-size:19px;margin:0}h3{font-size:16px;margin:0}p{font-size:14px;color:#536982;line-height:1.6;margin:7px 0}.primary,.line,.source a,.quiet{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;min-height:44px;padding:8px 17px;font-weight:600;font-size:14px}.primary{background:#99f5db;color:#123c3e}.line{color:white;border:1px solid #7794b6}.buttons{display:flex;gap:10px;flex-wrap:wrap}button:hover,a:hover{filter:brightness(.94)}button:disabled{opacity:.63}.cards,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 24px}.source,.box{background:white;border-radius:14px;border:1px solid #dbe3ef;padding:21px}.source a,.quiet{color:#1252b8;background:#eaf2ff;padding:7px 12px}.title{justify-content:flex-start}.mark{width:40px;height:40px;display:grid;place-items:center;background:var(--tone);color:white;font-size:19px;font-weight:bold;border-radius:11px}.source p{margin:11px 0}.source small,.muted,footer{font-size:13px;color:#556b85}summary{color:#1252b8;padding:8px 0;font-size:14px}.box{margin:0 0 18px}.tip{padding:13px 14px;background:#fff3dd;color:#774112;border-radius:10px;margin-top:12px;font-size:14px}.status{color:#344f70;font-size:14px;padding:12px 0;border-bottom:1px solid #e5ebf3}.status:last-child{border:0}.result{scroll-margin-top:15px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.tiles div{border-radius:9px;background:#f1f5fa;padding:12px;color:#536982;font-size:13px}.tiles b{display:block;color:#123458;font-size:20px;font-variant-numeric:tabular-nums}.list{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}.list span{flex:auto;min-width:105px}.list b{display:block;color:#193755}.status strong{color:#142e4b;font-size:15px}.step{display:flex;align-items:center;gap:12px}.badge{font-size:12px;padding:3px 8px;color:#176550;background:#dff7ee;border-radius:5px}.x{margin-right:6px}footer{text-align:center;padding:15px 0 34px}.box h2{margin-bottom:9px}.small{font-size:12px;color:#c1d4ed;margin-top:15px}#links{scroll-margin-top:20px}.source .sub{font-size:12px;color:#62758b}.arr{margin-left:8px}summary::marker{color:#3473bc}#intro{max-width:670px}
+@media(max-width:690px){main,.bar{padding:0 14px}.bar{height:58px}.logo{font-size:20px;margin-right:8px}.hero{padding:20px;margin:15px 0 18px}.cards,.cols{grid-template-columns:1fr;gap:10px}h1{font-size:22px}h2{font-size:17px}.box,.source{padding:16px}.primary,.line{padding:8px 12px;flex:1;white-space:nowrap}.hero p{font-size:13px}.tiles div{padding:10px 8px}.tiles b{font-size:17px}.tag{font-size:11px}.logo+span{font-size:15px}.source a{font-size:13px}.mark{width:34px;height:34px}.title{gap:8px}.subtitle{display:none}.row{gap:6px}.cards{margin-bottom:18px}}
+@media(max-width:372px){.primary,.line{padding:8px;font-size:13px}.hero{padding:14px}} </style></head><body><header><div class="bar"><div><b class="logo">TCL</b><span>直播经营工作台</span></div><span class="tag">运营导览 · 只读</span></div></header>
+<main>
+<section class="hero"><small>抖音　/　运营试点</small><h1>开播前，先核对直播间</h1><p>从下方入口登录官方后台，核对店铺、排班和场号。真实数据仅在运营电脑处理。</p>
+<div class="buttons"><a class="primary" href="#links">打开登录入口</a><button id="demo" class="line">演练自动填表</button></div>
+<div class="small">公开导览 · 仅含模拟数据 · 不读取登录状态</div></section>
+<div id="result" aria-live="polite" class="result"></div>
+<div class="row" id="links"><h2>官方登录入口</h2><span class="muted">在新窗口打开 ↗</span></div>
+<div class="cards" id="cards"></div>
+<section class="box" id="status"><h2>第一次验证飞书填表</h2>
+<p>在运营电脑打开负责人提供的独立测试工具，用本人账号完成飞书官方授权。登录网页本身不会触发检查。</p>
+<div class="status"><strong>1　新建空白测试表</strong><p>独立测试，不需要提供任何原表链接。</p></div>
+<div class="status"><strong>2　填一次，读两次</strong><p>只用合成班次。核对缺失项是否仍为空白，第二次检查有无重复写入。</p></div>
+<div class="status"><strong>3　只看本机回执</strong><p>以本机工具显示的飞书回读结果为准。异常时停止，不重复创建。</p></div>
+<div class="tip">不要把账号密码、验证码、表格链接或后台截图发到这里。此页面没有上传入口。</div></section>
+<section class="box"><h2>交班时核对三件事</h2><p>① 看排班版本，核对房间、主播、助播和跨日班次。场控按助播核对。</p><p>② 记下实际交接时刻和对应场号。重开另起一场，同一场跨日不断开。</p><p>③ 核对每次交班的累计值。缺数据留空，无法核实的班次不登记。助播不重复计算销售额。</p></section>
+<footer>北京时间　·　未写入飞书　·　未开启定时任务</footer></main>
+<script type="application/json" id="init">{"offline": true, "archive": null, "sample": {"schema_version": 1, "mode": "synthetic", "cutoff": "2032-05-01T01:30:00+08:00", "live": false, "write_allowed": false, "summary": {"shift_count": 4, "host_count": 3, "assistant_count": 1, "review_count": 2, "planned_seconds": 28800, "actual_seconds": 28800, "host_actual_seconds": 14400, "on_air_seconds": 13800, "gmv": "450.00", "followers": 12, "spend": null}, "shifts": [{"ordinal": 1, "role": "主播", "planned_seconds": 3600, "actual_seconds": 3900, "on_air_seconds": 3900, "review": [], "gmv": "20.00", "followers": 1, "spend": "0.00"}, {"ordinal": 2, "role": "助播", "planned_seconds": 14400, "actual_seconds": 14400, "on_air_seconds": null, "review": [], "gmv": null, "followers": null, "spend": null}, {"ordinal": 3, "role": "主播", "planned_seconds": 7200, "actual_seconds": 6900, "on_air_seconds": 6300, "review": ["SPEND_REVIEW"], "gmv": "320.00", "followers": 4, "spend": null}, {"ordinal": 4, "role": "主播", "planned_seconds": 3600, "actual_seconds": 3600, "on_air_seconds": 3600, "review": ["SPEND_REVIEW"], "gmv": "110.00", "followers": 7, "spend": null}], "workflow": {"revisions": 3, "sessions": 2, "read": false, "changes_pending": 3, "mock_cells": 18, "mock_repeat": 0}}, "configured": false}</script><script>
+const $=id=>document.getElementById(id),init=JSON.parse($('init').textContent);
+const esc=x=>String(x??'—').replace(/[&<>"']/g,k=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&#39;','"':'&quot;'}[k]));
+const links=[
+ ['飞','飞书','排班与交接','#1479d5','https://my.feishu.cn/drive/home/','进入云文档，打开已授权的排班表。','核对店铺工作点、业务日、主播和场控列。确认是家电店，别套用电视机店的排班。'],
+ ['百','巨量百应','开播与下播','#18283c','https://buyin.jinritemai.com/dashboard/live/control','经营 → 直播明细 → 直播间明细','先核账号和房间。取场号、开关播时间、成交和增粉。重开时保留新场号。'],
+ ['罗','电商罗盘','经营明细','#315ddb','https://compass.jinritemai.com/','直播 → 直播明细 → 详情或大屏','在播看大屏，完场看详情。区分累计值和分钟趋势，记录统计截至时刻。'],
+ ['千','巨量千川','投放消耗 · 选用','#087a72','https://qianchuan.jinritemai.com/','核对投放账户与直播间的对应关系。','核对实际消耗的范围和统计时刻。没有投放权限时保持空白，不按零处理。']
+];
+$('cards').innerHTML=links.map(([m,t,s,c,u,path,more])=>'<article class="source"><div class="row"><div class="title"><div class="mark" style="--tone:'+c+'">'+m+'</div><div><h3>'+t+'</h3><div class="sub">'+s+'</div></div></div><a href="'+u+'" target="_blank" rel="noopener noreferrer" aria-label="打开'+t+'官方页面">去登录<span class="arr">↗</span></a></div><p>'+path+'</p><details><summary>核对字段</summary><p>'+more+'</p><small>'+new URL(u).hostname+'</small></details></article>').join('');
+const tiles=a=>'<div class="tiles">'+a.map(([n,v])=>'<div>'+esc(n)+'<b>'+esc(v)+'</b></div>').join('')+'</div>';
+const time=x=>x==null?'—':Math.floor(x/60)+' 分'+(x%60?x%60+' 秒':'');
+const row=(l,v)=>'<div class="status row"><strong>'+esc(l)+'</strong><span>'+esc(v)+'</span></div>';
+const labels={BLOCKED:'冲突或证据缺失',HANDOVER_REVIEW:'实交待核',PLAN_REVIEW:'计划待核',AIR_REVIEW:'在播待核',GMV_REVIEW:'成交待核',SPEND_REVIEW:'消耗待核',FOLLOWERS_REVIEW:'增粉待核',EVIDENCE_REVIEW:'证据待核',ASSISTANT_CREDIT:'助播分账异常'};
+function show(v){
+ const sim=v.mode==='synthetic',w=v.workflow,s=v.summary;
+
+ $('result').innerHTML='<section class="box"><div class="row"><h2>'+(sim?'换班演练':'授权批次核对')+'</h2><span class="tag">'+(sim?'模拟数据':v.mode==='historical'?'历史数据':'授权快照')+'</span></div><p>截至 '+esc(v.cutoff.slice(0,16).replace('T',' '))+' · 非实时</p>'+tiles([['主播班次',s.host_count],['助播班次',s.assistant_count],['待复核',s.review_count]])+
+ '<p>本批主播成交合计 '+esc(s.gmv==null?'—':'¥'+s.gmv)+'　增粉 '+esc(s.followers)+'　消耗 '+esc(s.spend)+'</p>'+
+ v.shifts.map(r=>'<div class="status"><div class="row"><strong>第 '+esc(r.ordinal)+' 条 · '+esc(r.role)+'</strong><span>'+esc(r.review.map(x=>labels[x]).join('、')||'已核')+'</span></div><div class="list">'+[['计划',time(r.planned_seconds)],['实交',time(r.actual_seconds)],['在播',r.role==='助播'?'不适用':time(r.on_air_seconds)]].map(([n,t])=>'<span>'+n+'<b>'+esc(t)+'</b></span>').join('')+'</div></div>').join('')+
+ '<div class="tip">'+(sim?'本页模拟填入 '+esc(w.mock_cells)+' 格，留空 2 格，重跑新增 '+esc(w.mock_repeat)+' 格。':'已比较排班，发现 '+esc(w.revisions)+' 项变动。')+' 未连接真实飞书。</div><details><summary>查看供模型复核的内容</summary><p>仅提供本批序号及异常类型。没有发送姓名、经营数字或原表。当前未调用模型。</p>'+
+ (v.shifts.filter(r=>r.review.length).map(r=>row('第 '+r.ordinal+' 条',r.review.map(x=>labels[x]).join('、'))).join('')||'无异常')+'</details><button class="quiet" id="close">收起结果</button></section>';
+ $('close').onclick=()=>{$('result').innerHTML='';$('demo').focus()};
+}
+function rehearse(){
+ const v=init.sample,sheet=new Map();
+ const fields=['planned_seconds','actual_seconds','on_air_seconds','gmv','followers','spend'];
+ let missing=0;
+ function tick(){
+  let wrote=0;
+  for(const r of v.shifts){
+   for(const k of fields.slice(0,r.role==='助播'?2:6)){
+    const cell=r.ordinal+'-'+k,x=r[k];
+    if(x==null){if(sheet.has(cell))throw Error();continue}
+    if(!sheet.has(cell)){sheet.set(cell,x);wrote++}
+    if(sheet.get(cell)!==x)throw Error();
+   }
+  }
+  return wrote;
+ }
+ for(const r of v.shifts)for(const k of fields.slice(0,r.role==='助播'?2:6))if(r[k]==null)missing++;
+ v.workflow.mock_cells=tick();
+ const before=JSON.stringify([...sheet]);
+ v.workflow.mock_repeat=tick();
+ if(before!==JSON.stringify([...sheet])||v.workflow.mock_repeat||missing!==2||sheet.size!==18)throw Error();
+ show(v);
+}
+$('demo').onclick=()=>{
+ try{rehearse()}catch(e){$('result').innerHTML='<div class="box">演练未通过。未写入飞书。</div>'}
+ $('result').scrollIntoView({block:'start'});
+};
+</script></body></html>
