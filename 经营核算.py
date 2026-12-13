@@ -13,7 +13,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 import re
 
-from shift_time import duration_rows, has_session_overlap, person_assignment_conflicts
+from shift_time import duration_rows, has_session_overlap, person_assignment_conflicts, timeline_proved
 
 VERSION = "FS-20261214-01-P03.1"
 BJ = timezone(timedelta(hours=8))
@@ -139,6 +139,8 @@ def calculate(data, asof):
         k=rkey(r)
         if k in rooms: raise InputError("房间键重复")
         rooms[k]={"label":required(r,"label"),"verified":r.get("verified") is True and bool(proof(r.get("evidence"))),
+                  "timeline_start":parse_time(r.get("timeline_start"),optional=True),
+                  "timeline_end":parse_time(r.get("timeline_end"),optional=True),
                   "timeline_verified":r.get("timeline_complete") is True and bool(proof(r.get("timeline_evidence")))}
     if not rooms: raise InputError("没有房间映射")
     for r in items(data,"channels"):
@@ -373,7 +375,7 @@ def calculate(data, asof):
                 elif has_session_overlap(sections):
                     why.append("SESSION_OVERLAP")
                     sections=[]
-                elif not rooms[k]["timeline_verified"] and (sections[0][1]>s0 or sections[-1][2]<s1 or
+                elif not timeline_proved(rooms[k],s0,s1) and (sections[0][1]>s0 or sections[-1][2]<s1 or
                     any(a[2]<b[1] for a,b in zip(sections,sections[1:]))):
                     why.append("SESSION_COVERAGE_UNVERIFIED")
             for c in channels[k]:

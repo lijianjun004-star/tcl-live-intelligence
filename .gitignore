@@ -20,5 +20,4 @@ inbox/
 !examples/demo-report.json
 !examples/one-room.synthetic.json
 !examples/source-template.json
-!.*.json
 !examples/五张CSV/*.csv

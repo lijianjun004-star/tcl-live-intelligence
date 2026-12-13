@@ -24,6 +24,13 @@ def has_session_overlap(windows):
     """Windows are sorted by start and already clipped to the requested time."""
     return any(prev[2] > nex[1] for prev, nex in zip(windows, windows[1:]))
 
+def timeline_proved(room, start, end):
+    """A verified gap only counts inside the evidenced session list's window."""
+    a, b = room.get("timeline_start"), room.get("timeline_end")
+    return room["timeline_verified"] and (
+        (a is None and b is None) or (a is not None and b is not None and a <= start < end <= b)
+    )
+
 def duration_rows(rooms, shifts, sessions, host_conflicts, double_booked, asof, fmt, seconds):
     out = []
     for k, xs in sorted(shifts.items()):
@@ -52,7 +59,7 @@ def duration_rows(rooms, shifts, sessions, host_conflicts, double_booked, asof, 
                     air_warnings.append("NO_SESSION_OVERLAP")
                 elif has_session_overlap(windows):
                     air_warnings.append("SESSION_OVERLAP")
-                elif not rooms[k]["timeline_verified"] and (
+                elif not timeline_proved(rooms[k], a, b) and (
                     windows[0][1] > a or windows[-1][2] < b or
                     any(prev[2] < nex[1] for prev, nex in zip(windows, windows[1:]))
                 ):
