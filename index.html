@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f6f5">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>P02.1 · 直播经营台 · TCL</title>
+<style>
+:root{--bg:#f4f6f5;--ink:#192c2e;--muted:#566a6c;--line:#dfe6e4;--green:#006955;--deep:#073c37;--mint:#dcf4ec;--amber:#8c4d06;--warm:#fff1dc;--risk:#a43828;--red:#ffebe7;--pad:16px;--r:18px}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:14px}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0}button,select,input{font:inherit;color:inherit;touch-action:manipulation}button,select,a,.fileLabel,summary{cursor:pointer;-webkit-tap-highlight-color:transparent}button,a,.fileLabel{border:0;border-radius:11px;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 12px;font-weight:600;text-decoration:none}button:hover,.fileLabel:hover,summary:hover{background-color:#e6eeeb}button:disabled,button[aria-disabled=true]{cursor:not-allowed;opacity:.53}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,.fileLabel:focus-within{outline:3px solid #de8b24;outline-offset:3px}button:active,.fileLabel:active{transform:translateY(1px)}
+svg.i{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}.visually{position:absolute;width:1px;height:1px;padding:0;border:0;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+.wrap{width:min(1140px,100%);margin:auto;padding:0 var(--pad)}.top{background:#fff;border-bottom:1px solid var(--line)}.topline,.row,.split,.nav,.actions,.brand,.units,.tags{display:flex;align-items:center;gap:10px;min-width:0}.split,.topline{justify-content:space-between}.topline{min-height:68px;padding-block:10px}.brand{gap:10px;flex-shrink:0}.mark{display:grid;place-items:center;border-radius:10px;background:var(--deep);width:34px;height:34px;color:#98f1d4}.mark svg{width:24px;height:24px}.brand h1{font-size:19px;font-weight:780;letter-spacing:-.6px}.brand small{font-weight:750;font-size:11px;letter-spacing:1.4px;color:var(--muted)}.actions{gap:6px}.actions button,.fileLabel{font-size:14px;position:relative}.fileLabel,.border{background:white;border:1px solid var(--line)}.iconbtn{width:44px;min-width:44px;padding:0}.primary{background:var(--green);color:#fff}.primary:hover{background:var(--deep)}
+main.wrap{padding-top:14px;padding-bottom:calc(105px + env(safe-area-inset-bottom))}.navbox{position:fixed;left:0;right:0;bottom:0;z-index:6;background:white;border-top:1px solid var(--line);padding:5px 0 calc(4px + env(safe-area-inset-bottom))}.nav{width:min(500px,100%);margin:auto;gap:4px;justify-content:space-around;padding-inline:8px}.nav button{color:var(--muted);flex:1;gap:3px;min-height:54px;flex-direction:column;font-size:12px;padding:4px}.nav button[aria-current=page]{background:#e5f4ed;color:var(--green);font-weight:700}.nav button svg.i{width:21px;height:21px}
+.tags{flex-wrap:wrap;gap:5px 8px}.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.45;font-weight:650;background:#e8eeec;color:#3f5351;padding:4px 8px;border-radius:7px;max-width:100%}.tag.good{color:var(--green);background:var(--mint)}.tag.warn{color:var(--amber);background:var(--warm)}.tag.bad{color:var(--risk);background:var(--red)}.tag.source{border:1px solid #c9d9d4;background:white;color:var(--ink)}
+.fine,.sub,.note,.meta{font-size:13px;color:var(--muted)}.sub{font-size:14px}.meta{font-size:12px}.note{margin-top:8px}.quiet{color:var(--muted)}.em{font-weight:700;color:var(--ink)}.statusline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px}.dataline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:12px}.dataline .meta{max-width:100%}.dataline button{min-height:44px;font-size:13px;color:var(--green);padding:4px 8px}
+.filters{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:9px;margin:0 0 14px}.pick{border:1px solid var(--line);border-radius:13px;background:white;display:block;position:relative;padding:9px 29px 9px 13px;min-width:0}.pick:focus-within{outline:2px solid var(--green)}.pick span{display:block;font-size:12px;color:var(--muted)}.pick b{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:14px;margin-top:3px}.pick svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:15px}.pick select{position:absolute;inset:0;opacity:0;min-height:44px;width:100%;height:100%;font-size:16px}
+#message,.notice{font-size:14px;background:var(--warm);color:#713d03;border-radius:12px;padding:12px 14px;margin-bottom:14px;line-height:1.6}#message.error,.notice.bad{background:var(--red);color:var(--risk)}#message.success{background:var(--mint);color:var(--green)}
+.grid,.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}.card,.hero{border-radius:var(--r);min-width:0}.card{background:white;border:1px solid var(--line);padding:17px}.card h2{font-size:17px;font-weight:720;letter-spacing:-.35px}.card h3{font-size:15px;font-weight:700}.card .head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.head>.row{font-weight:650}
+.hero{background:var(--deep);color:#fff;padding:20px 18px 17px;position:relative;overflow:hidden}.hero .eyebrow{color:#d3e8e2;font-size:13px}.hero .tag{background:#20554e;color:#e8fcf4;border:1px solid #47736c}.hero .tag.warn{color:#ffe8bb;border-color:#a28550;background:#584c30}.big{font-size:clamp(32px,10vw,52px);font-weight:650;letter-spacing:-1.45px;line-height:1.22;margin:4px 0 3px;overflow-wrap:anywhere}.big small{font-size:.58em;vertical-align:baseline;letter-spacing:0;margin-right:2px}.hero .meta{color:#c2ded4}.hero .heading{font-size:14px;color:#deeee9}.hero .footnum{display:grid;grid-template-columns:1fr 1.12fr;margin-top:16px;border-top:1px solid #396760;padding-top:14px}.footnum>div{min-width:0}.footnum>div+div{border-left:1px solid #396760;padding-left:16px}.footnum b{display:block;font-size:clamp(20px,5.6vw,28px);font-weight:630;letter-spacing:-.3px;line-height:1.5;margin:2px 0}
+.miniChart{margin:16px 0 3px}.bars{display:flex;gap:9px;align-items:flex-end;justify-content:space-around;margin-top:12px;overflow-x:auto;padding:2px 0;scrollbar-width:thin}.bar{min-width:55px;text-align:center;flex:1 0 55px}.bar b{font-size:12px;color:#e7fff6;font-weight:550;white-space:nowrap}.bar span{font-size:11px;color:#c5dcd8;display:block;margin-top:5px}.bar i{display:block;max-width:76px;min-width:14px;margin:5px auto 0;border-radius:4px 4px 1px 1px;background:#89d8bd}.bar:last-child i{background:#b4f8cf}.bar i.miss{background:none;border-top:1px dashed #aac3bb}.bar i.zero{height:2px;background:#b8dacc}.barWrap{padding-top:4px}.chartname{color:#b3d9cc;font-size:12px}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}.twin>div{min-width:0}.twin>div+div{border-left:1px solid var(--line);padding-left:14px}.twin b,.metricStrong{display:block;font-size:18px;margin-top:4px;font-weight:650}.dialogue{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.strip b{display:block;font-size:18px;line-height:1.45;letter-spacing:-.4px;margin:4px 0}.strip .fine{font-size:12px}.entry{padding:13px 0}.entry+.entry,details+details{border-top:1px solid var(--line)}.entry:last-child{padding-bottom:0}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 0;line-height:1.5;border-radius:6px}summary::-webkit-details-marker{display:none}summary::after{content:'›';font-size:23px;line-height:1;transform:rotate(90deg);color:var(--muted);flex-shrink:0;margin-left:2px}details[open]>summary::after{transform:rotate(-90deg)}summary>.grow{flex:1;min-width:0}details .inside{padding:2px 0 12px}.kv{display:grid;grid-template-columns:minmax(84px,auto) minmax(0,1fr);gap:6px 12px;font-size:13px;align-items:start;margin-top:6px}.kv dt{color:var(--muted)}.kv dd{margin:0;text-align:right;font-weight:520}
+.timeline{list-style:none;padding:0}.timeline li{position:relative;margin-left:5px;border-left:1px solid var(--line);padding:0 0 14px 16px}.timeline li:last-child{border-color:transparent;padding-bottom:2px}.timeline li:before{content:"";border-radius:50%;width:7px;height:7px;position:absolute;top:6px;left:-5px;border:1px solid #fff;background:var(--green);box-shadow:0 0 0 1px #c6d8d1}.timeline .who{font-weight:650}.timeline strong{color:var(--green)}.timeline .meta{margin-top:3px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:9px 13px;color:var(--green);background:#edf6f2;font-size:14px;margin-top:14px}.cta:hover{background:var(--mint)}.amount{font-size:16px;font-weight:700}.positive{color:var(--green)}.negative{color:var(--risk)}.warntext{color:var(--amber)}
+.downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.downloads button{flex:1 1 120px;font-size:14px;padding-inline:9px}.choices{display:flex;align-items:center;gap:6px;margin:0 0 10px;flex-wrap:wrap}.choices button{min-height:44px;font-size:14px;flex:1;padding:5px 6px;background:white;border:1px solid var(--line)}.choices button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+.shifts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.shift .strip{background:#f5f8f7;padding:12px;border-radius:11px}.shift .strip b{font-size:16px}.shift .head{align-items:start}.nowrap{white-space:nowrap}.sectiontitle{font-size:18px;font-weight:740;margin:4px 0 12px}.narrowtable{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}.narrowtable td,.narrowtable th{padding:10px 3px;text-align:right;line-height:1.5;border-top:1px solid var(--line);font-weight:550}.narrowtable th{font-weight:500;color:var(--muted);font-size:12px}.narrowtable td:first-child,.narrowtable th:first-child{text-align:left;width:22%}.narrowtable td:first-child small{display:block;font-size:11px;color:var(--muted)}
+.empty{padding:16px 0;color:var(--muted);font-size:14px}.empty strong{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}.foot{font-size:12px;color:var(--muted);line-height:1.7;margin:18px 4px 0}.foot .split{align-items:flex-start;flex-wrap:wrap;gap:2px 10px}.note code{font-family:ui-monospace,monospace}.nowrap{white-space:nowrap}
+@media(max-width:360px){:root{--pad:11px;--r:15px}.brand h1{font-size:17px}.brand{gap:7px}.actions{gap:4px}.actions .fileLabel{padding:0 9px}.card{padding:14px}.hero{padding:17px 15px}.pick{padding-left:10px;padding-right:23px}.pick b{font-size:13px}.pick svg{right:6px}.narrowtable td{font-size:12px}.strip{gap:5px}.nav button{font-size:12px}.mark{width:30px;height:30px}.twin{gap:8px}.twin b{font-size:16px}}
+@media(min-width:710px){:root{--pad:24px;--r:20px}.topline{min-height:78px}.brand h1{font-size:22px}.brand .mark{width:40px;height:40px}.navbox{position:static;border:0;border-bottom:1px solid var(--line);padding:0}.nav{justify-content:flex-start;margin:auto;max-width:1140px;width:100%;padding:0 var(--pad);gap:26px}.nav button{border-radius:0;border-bottom:3px solid transparent;flex-direction:row;flex:0 0 auto;font-size:15px;padding:6px 5px;gap:8px;min-height:51px}.nav button[aria-current=page]{background:none;border-color:var(--green)}.nav button svg.i{width:18px;height:18px}main.wrap{padding-block:22px 32px}.grid{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:18px}.stack{gap:18px}.filters{gap:14px;margin-bottom:18px}.pick{padding:12px 34px 12px 16px}.pick b{font-size:16px}.hero{padding:24px}.hero .footnum{margin-top:22px}.card{padding:21px}.card h2{font-size:18px}.bar{min-width:70px}.bar b{font-size:14px}.bar span{font-size:12px}.narrowtable{font-size:14px}.wide{grid-column:1/-1}.shifts{grid-template-columns:repeat(2,minmax(0,1fr))}.choices{max-width:320px}.downloads{max-width:490px}.dataline{padding-bottom:16px}.meta{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{.actions,.navbox,.downloads,.choices,button,.cta{display:none!important}.hero,.hero *{background:white!important;color:black!important}.card,.hero{break-inside:avoid}.bar i{background:#bbb!important}.wrap{padding-inline:5px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topline">
+<div class="brand"><span class="mark"><svg viewBox="0 0 28 28" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round"><path d="M5 12v5M11 7v14M17 10v8M23 4v20"/></svg></span><div><h1>直播经营台</h1><small>TCL · 运营工作台</small></div></div>
+<div class="actions" id="topcontrols" hidden><label class="fileLabel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>导入<input id="file" type="file" class="visually" accept=".json,application/json" aria-label="导入核算与证据 JSON"></label><button class="border iconbtn" id="refresh" title="重新读取数据" aria-label="重新读取数据"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg></button></div>
+</div></header>
+<nav class="navbox" id="mainnav" aria-label="工作视图" hidden><div class="nav">
+<button data-view="home" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></svg>经营看板</button>
+<button data-view="draft"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></svg>自动填表</button>
+<button data-view="hour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>整点与异常</button>
+</div></nav>
+<main class="wrap">
+<div class="statusline"><div class="tags" id="mode"></div><span class="meta" id="asof"></span></div>
+<div class="dataline"><span class="meta" id="origin" role="status"></span><button type="button" id="return" hidden>返回自动更新</button></div>
+<div id="message" role="status" hidden></div>
+<div class="filters" id="filters" hidden>
+<label class="pick"><span>店铺 · 直播间</span><b id="roomname"></b><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="room" aria-label="选择店铺与直播间"></select></label>
+<label class="pick"><span>直播场次</span><b id="sessionname"></b><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="session" aria-label="选择直播场次"></select></label>
+</div>
+<section id="view" aria-label="当前内容">
+<div id="static-start" class="stack">
+  <section class="hero" aria-labelledby="preview-title">
+    <span class="tag warn">静态预览 · 模拟数据</span>
+    <h2 id="preview-title" style="margin-top:9px">家电演示间 · NEW 场</h2>
+    <p class="eyebrow">本场累计成交 · 示例</p><p class="big"><small>¥</small> 420.00</p>
+    <div class="twin" style="margin-top:14px"><div><span class="eyebrow">累计增粉</span><b>7 人</b></div><div><span class="eyebrow">累计消耗</span><b>50.00 元</b></div></div>
+    <p class="eyebrow" style="margin-top:12px">样例截至 12/14 00:40（北京）· 不是实时数据</p>
+  </section>
+  <section class="card" aria-label="试填示例"><h2>自动试填示例</h2>
+    <p style="margin-top:8px">主播乙跨两场：150.00 ＋ 180.00 ＝ <strong>330.00 元</strong>。</p>
+    <p class="note">10 条示例中填 8 条，2 条证据不足留空。仅生成独立试表，未写飞书。</p>
+  </section>
+  <section class="card" aria-label="如何查看交互版"><h2>已经打开，不用等</h2>
+    <p class="fine" style="margin-top:8px">若上方没有「导入、刷新」按钮，当前预览没有运行交互功能。这个静态首屏仍可查看。要使用房间切换和本机自动刷新，请把文件下载后用浏览器打开，或在电脑解压启动看板程序。</p>
+  </section>
+</div>
+</section>
+<footer class="foot" id="foot"></footer>
+
+</main>
+<script type="application/json" id="seed">{"receipt":"FS-20261214-01-P01","mode":"synthetic","asof":"2026-12-14T01:00:00+08:00","write_allowed":false,"current":[{"shop":"另一个演示店","room":"A","label":"演示：同名房号，另一个店","planned_candidates":[],"actual_host":null,"session":null,"status":"PENDING","session_status":"NOT_CONFIRMED","mode":"synthetic"},{"shop":"演示店","room":"A","label":"演示：家电店 A 房","planned_candidates":[],"actual_host":null,"session":null,"status":"PENDING","session_status":"NOT_CONFIRMED","mode":"synthetic"}],"snapshots":[{"shop":"另一个演示店","room":"A","session":"NEW","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","observed":2,"live_observed":0,"count_with_advancing_s":0,"source_advances":0,"freshness_limit_s":60,"status":"SYNTHETIC","latest_value":"123.00","latest_source_time":"2026-12-14T00:40:00+08:00","age_s":1200,"latest_live_source_time":null,"latest_live_value":null,"live_age_s":null,"metric_review":false,"current_status":"ENDED","freshness":"ENDED","evidence":[]},{"shop":"演示店","room":"A","session":"NEW","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","observed":4,"live_observed":0,"count_with_advancing_s":0,"source_advances":0,"freshness_limit_s":60,"status":"SYNTHETIC","latest_value":"420.00","latest_source_time":"2026-12-14T00:40:00+08:00","age_s":1200,"latest_live_source_time":null,"latest_live_value":null,"live_age_s":null,"metric_review":false,"current_status":"ENDED","freshness":"ENDED","evidence":[]},{"shop":"演示店","room":"A","session":"NEW","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","observed":4,"live_observed":0,"count_with_advancing_s":0,"source_advances":0,"freshness_limit_s":60,"status":"SYNTHETIC","latest_value":7,"latest_source_time":"2026-12-14T00:40:00+08:00","age_s":1200,"latest_live_source_time":null,"latest_live_value":null,"live_age_s":null,"metric_review":false,"current_status":"ENDED","freshness":"ENDED","evidence":[]},{"shop":"演示店","room":"A","session":"NEW","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","observed":4,"live_observed":0,"count_with_advancing_s":0,"source_advances":0,"freshness_limit_s":60,"status":"SYNTHETIC","latest_value":"50.00","latest_source_time":"2026-12-14T00:40:00+08:00","age_s":1200,"latest_live_source_time":null,"latest_live_value":null,"live_age_s":null,"metric_review":false,"current_status":"ENDED","freshness":"ENDED","evidence":[]},{"shop":"演示店","room":"A","session":"OLD","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","observed":4,"live_observed":0,"count_with_advancing_s":0,"source_advances":0,"freshness_limit_s":60,"status":"SYNTHETIC","latest_value":"650.00","latest_source_time":"2026-12-13T22:30:00+08:00","age_s":9000,"latest_live_source_time":null,"latest_live_value":null,"live_age_s":null,"metric_review":false,"current_status":"ENDED","freshness":"ENDED","evidence":[]},{"shop":"演示店","room":"A","session":"OLD","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","observed":4,"live_observed":0,"count_with_advancing_s":0,"source_advances":0,"freshness_limit_s":60,"status":"SYNTHETIC","latest_value":15,"latest_source_time":"2026-12-13T22:30:00+08:00","age_s":9000,"latest_live_source_time":null,"latest_live_value":null,"live_age_s":null,"metric_review":false,"current_status":"ENDED","freshness":"ENDED","evidence":[]},{"shop":"演示店","room":"A","session":"OLD","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","observed":4,"live_observed":0,"count_with_advancing_s":0,"source_advances":0,"freshness_limit_s":60,"status":"SYNTHETIC","latest_value":"40.00","latest_source_time":"2026-12-13T22:30:00+08:00","age_s":9000,"latest_live_source_time":null,"latest_live_value":null,"live_age_s":null,"metric_review":false,"current_status":"ENDED","freshness":"ENDED","evidence":[]}],"hourly":[{"shop":"另一个演示店","room":"A","session":"NEW","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","at":"2026-12-13T23:00:00+08:00","value":null,"status":"MISSING_EXACT_SNAPSHOT","evidence":[]},{"shop":"另一个演示店","room":"A","session":"NEW","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","at":"2026-12-14T00:00:00+08:00","value":null,"status":"MISSING_EXACT_SNAPSHOT","evidence":[]},{"shop":"演示店","room":"A","session":"NEW","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","at":"2026-12-13T23:00:00+08:00","value":"180.00","status":"OK","evidence":["模拟-NEW-23:00-0"]},{"shop":"演示店","room":"A","session":"NEW","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","at":"2026-12-14T00:00:00+08:00","value":"310.00","status":"OK","evidence":["模拟-NEW-00:00-0"]},{"shop":"演示店","room":"A","session":"NEW","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","at":"2026-12-13T23:00:00+08:00","value":3,"status":"OK","evidence":["模拟-NEW-23:00-1"]},{"shop":"演示店","room":"A","session":"NEW","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","at":"2026-12-14T00:00:00+08:00","value":5,"status":"OK","evidence":["模拟-NEW-00:00-1"]},{"shop":"演示店","room":"A","session":"NEW","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","at":"2026-12-13T23:00:00+08:00","value":null,"status":"MISSING_EXACT_SNAPSHOT","evidence":[]},{"shop":"演示店","room":"A","session":"NEW","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","at":"2026-12-14T00:00:00+08:00","value":"33.00","status":"OK","evidence":["模拟-NEW-00:00-2"]},{"shop":"演示店","room":"A","session":"OLD","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","at":"2026-12-13T20:00:00+08:00","value":"0.00","status":"OK","evidence":["模拟-OLD-20:00-0"]},{"shop":"演示店","room":"A","session":"OLD","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","at":"2026-12-13T21:00:00+08:00","value":"500.00","status":"OK","evidence":["模拟-OLD-21:00-0"]},{"shop":"演示店","room":"A","session":"OLD","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","at":"2026-12-13T22:00:00+08:00","value":"550.00","status":"OK","evidence":["模拟-OLD-22:00-0"]},{"shop":"演示店","room":"A","session":"OLD","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","at":"2026-12-13T20:00:00+08:00","value":0,"status":"OK","evidence":["模拟-OLD-20:00-1"]},{"shop":"演示店","room":"A","session":"OLD","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","at":"2026-12-13T21:00:00+08:00","value":10,"status":"OK","evidence":["模拟-OLD-21:00-1"]},{"shop":"演示店","room":"A","session":"OLD","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","at":"2026-12-13T22:00:00+08:00","value":12,"status":"OK","evidence":["模拟-OLD-22:00-1"]},{"shop":"演示店","room":"A","session":"OLD","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","at":"2026-12-13T20:00:00+08:00","value":"0.00","status":"OK","evidence":["模拟-OLD-20:00-2"]},{"shop":"演示店","room":"A","session":"OLD","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","at":"2026-12-13T21:00:00+08:00","value":"0.00","status":"OK","evidence":["模拟-OLD-21:00-2"]},{"shop":"演示店","room":"A","session":"OLD","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","at":"2026-12-13T22:00:00+08:00","value":"35.00","status":"OK","evidence":["模拟-OLD-22:00-2"]}],"session_totals":[{"shop":"另一个演示店","room":"A","session":"NEW","start":"2026-12-13T22:40:00+08:00","end":"2026-12-14T00:40:00+08:00","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","total":"33.00","warnings":[]},{"shop":"演示店","room":"A","session":"NEW","start":"2026-12-13T22:40:00+08:00","end":"2026-12-14T00:40:00+08:00","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","total":"420.00","warnings":[]},{"shop":"演示店","room":"A","session":"NEW","start":"2026-12-13T22:40:00+08:00","end":"2026-12-14T00:40:00+08:00","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","total":7,"warnings":[]},{"shop":"演示店","room":"A","session":"NEW","start":"2026-12-13T22:40:00+08:00","end":"2026-12-14T00:40:00+08:00","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","total":"50.00","warnings":[]},{"shop":"演示店","room":"A","session":"OLD","start":"2026-12-13T20:00:00+08:00","end":"2026-12-13T22:30:00+08:00","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","total":"650.00","warnings":[]},{"shop":"演示店","room":"A","session":"OLD","start":"2026-12-13T20:00:00+08:00","end":"2026-12-13T22:30:00+08:00","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","total":15,"warnings":[]},{"shop":"演示店","room":"A","session":"OLD","start":"2026-12-13T20:00:00+08:00","end":"2026-12-13T22:30:00+08:00","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","total":"40.00","warnings":[]}],"draft":[{"row_key":"553755f9f14c4e3b8d9a1846","shop":"另一个演示店","room":"A","business_date":"2026-12-13","shift":"A3","host_key":"主播丙","plan_start":"2026-12-13T22:40:00+08:00","plan_end":"2026-12-14T00:40:00+08:00","actual_start":"2026-12-13T22:40:00+08:00","actual_end":"2026-12-14T00:40:00+08:00","start_evidence":"模拟交接：22:40","end_evidence":"模拟交接：00:40","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","value":"33.00","known_partial_amount":null,"status":"DEMO_CALCULATED","warnings":[],"segments":[{"session":"NEW","start":"2026-12-13T22:40:00+08:00","end":"2026-12-14T00:40:00+08:00","value":"33.00","warnings":[],"start_refs":["异店模拟-22:40"],"end_refs":["异店模拟-00:40"]}],"write_allowed":false},{"row_key":"12e1d96517b34736cd3659b7","shop":"演示店","room":"A","business_date":"2026-12-13","shift":"A1","host_key":"主播甲","plan_start":"2026-12-13T20:00:00+08:00","plan_end":"2026-12-13T21:00:00+08:00","actual_start":"2026-12-13T20:00:00+08:00","actual_end":"2026-12-13T21:00:00+08:00","start_evidence":"模拟交接：20:00","end_evidence":"模拟交接：21:00","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","value":"500.00","known_partial_amount":null,"status":"DEMO_CALCULATED","warnings":[],"segments":[{"session":"OLD","start":"2026-12-13T20:00:00+08:00","end":"2026-12-13T21:00:00+08:00","value":"500.00","warnings":[],"start_refs":["模拟-OLD-20:00-0"],"end_refs":["模拟-OLD-21:00-0"]}],"write_allowed":false},{"row_key":"53c729acb694b39dd7857446","shop":"演示店","room":"A","business_date":"2026-12-13","shift":"A1","host_key":"主播甲","plan_start":"2026-12-13T20:00:00+08:00","plan_end":"2026-12-13T21:00:00+08:00","actual_start":"2026-12-13T20:00:00+08:00","actual_end":"2026-12-13T21:00:00+08:00","start_evidence":"模拟交接：20:00","end_evidence":"模拟交接：21:00","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","value":10,"known_partial_amount":null,"status":"DEMO_CALCULATED","warnings":[],"segments":[{"session":"OLD","start":"2026-12-13T20:00:00+08:00","end":"2026-12-13T21:00:00+08:00","value":10,"warnings":[],"start_refs":["模拟-OLD-20:00-1"],"end_refs":["模拟-OLD-21:00-1"]}],"write_allowed":false},{"row_key":"40b498e246540e392ae922c5","shop":"演示店","room":"A","business_date":"2026-12-13","shift":"A1","host_key":"主播甲","plan_start":"2026-12-13T20:00:00+08:00","plan_end":"2026-12-13T21:00:00+08:00","actual_start":"2026-12-13T20:00:00+08:00","actual_end":"2026-12-13T21:00:00+08:00","start_evidence":"模拟交接：20:00","end_evidence":"模拟交接：21:00","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","value":"0.00","known_partial_amount":null,"status":"DEMO_CALCULATED","warnings":[],"segments":[{"session":"OLD","start":"2026-12-13T20:00:00+08:00","end":"2026-12-13T21:00:00+08:00","value":"0.00","warnings":[],"start_refs":["模拟-OLD-20:00-2"],"end_refs":["模拟-OLD-21:00-2"]}],"write_allowed":false},{"row_key":"d026a01266cc64798dd73030","shop":"演示店","room":"A","business_date":"2026-12-13","shift":"A2","host_key":"主播乙","plan_start":"2026-12-13T21:00:00+08:00","plan_end":"2026-12-13T23:00:00+08:00","actual_start":"2026-12-13T21:00:00+08:00","actual_end":"2026-12-13T23:00:00+08:00","start_evidence":"模拟交接：21:00","end_evidence":"模拟交接：23:00","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","value":"330.00","known_partial_amount":null,"status":"DEMO_CALCULATED","warnings":[],"segments":[{"session":"OLD","start":"2026-12-13T21:00:00+08:00","end":"2026-12-13T22:30:00+08:00","value":"150.00","warnings":[],"start_refs":["模拟-OLD-21:00-0"],"end_refs":["模拟-OLD-22:30-0"]},{"session":"NEW","start":"2026-12-13T22:40:00+08:00","end":"2026-12-13T23:00:00+08:00","value":"180.00","warnings":[],"start_refs":["模拟-NEW-22:40-0"],"end_refs":["模拟-NEW-23:00-0"]}],"write_allowed":false},{"row_key":"c491ed258bfaa6d9dc85d3b4","shop":"演示店","room":"A","business_date":"2026-12-13","shift":"A2","host_key":"主播乙","plan_start":"2026-12-13T21:00:00+08:00","plan_end":"2026-12-13T23:00:00+08:00","actual_start":"2026-12-13T21:00:00+08:00","actual_end":"2026-12-13T23:00:00+08:00","start_evidence":"模拟交接：21:00","end_evidence":"模拟交接：23:00","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","value":8,"known_partial_amount":null,"status":"DEMO_CALCULATED","warnings":[],"segments":[{"session":"OLD","start":"2026-12-13T21:00:00+08:00","end":"2026-12-13T22:30:00+08:00","value":5,"warnings":[],"start_refs":["模拟-OLD-21:00-1"],"end_refs":["模拟-OLD-22:30-1"]},{"session":"NEW","start":"2026-12-13T22:40:00+08:00","end":"2026-12-13T23:00:00+08:00","value":3,"warnings":[],"start_refs":["模拟-NEW-22:40-1"],"end_refs":["模拟-NEW-23:00-1"]}],"write_allowed":false},{"row_key":"9609e3477732114f7571410e","shop":"演示店","room":"A","business_date":"2026-12-13","shift":"A2","host_key":"主播乙","plan_start":"2026-12-13T21:00:00+08:00","plan_end":"2026-12-13T23:00:00+08:00","actual_start":"2026-12-13T21:00:00+08:00","actual_end":"2026-12-13T23:00:00+08:00","start_evidence":"模拟交接：21:00","end_evidence":"模拟交接：23:00","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","value":null,"known_partial_amount":"40.00","status":"PENDING","warnings":["MISSING_EXACT_SNAPSHOT"],"segments":[{"session":"OLD","start":"2026-12-13T21:00:00+08:00","end":"2026-12-13T22:30:00+08:00","value":"40.00","warnings":[],"start_refs":["模拟-OLD-21:00-2"],"end_refs":["模拟-OLD-22:30-2"]},{"session":"NEW","start":"2026-12-13T22:40:00+08:00","end":"2026-12-13T23:00:00+08:00","value":null,"warnings":["MISSING_EXACT_SNAPSHOT"],"start_refs":["模拟-NEW-22:40-2"],"end_refs":[]}],"write_allowed":false},{"row_key":"6eedf3e6769a5bdf8fbe027d","shop":"演示店","room":"A","business_date":"2026-12-13","shift":"A3","host_key":"主播丙","plan_start":"2026-12-13T23:00:00+08:00","plan_end":"2026-12-14T00:40:00+08:00","actual_start":"2026-12-13T23:00:00+08:00","actual_end":"2026-12-14T00:40:00+08:00","start_evidence":"模拟交接：23:00","end_evidence":"模拟交接：00:40","metric":"gmv","source":"虚构罗盘导出","scope":"同场累计成交","unit":"元","value":"240.00","known_partial_amount":null,"status":"DEMO_CALCULATED","warnings":[],"segments":[{"session":"NEW","start":"2026-12-13T23:00:00+08:00","end":"2026-12-14T00:40:00+08:00","value":"240.00","warnings":[],"start_refs":["模拟-NEW-23:00-0"],"end_refs":["模拟-NEW-00:40-0"]}],"write_allowed":false},{"row_key":"73a77d222c6d1805ec59a80c","shop":"演示店","room":"A","business_date":"2026-12-13","shift":"A3","host_key":"主播丙","plan_start":"2026-12-13T23:00:00+08:00","plan_end":"2026-12-14T00:40:00+08:00","actual_start":"2026-12-13T23:00:00+08:00","actual_end":"2026-12-14T00:40:00+08:00","start_evidence":"模拟交接：23:00","end_evidence":"模拟交接：00:40","metric":"followers","source":"虚构罗盘导出","scope":"同场累计新增粉丝","unit":"人","value":4,"known_partial_amount":null,"status":"DEMO_CALCULATED","warnings":[],"segments":[{"session":"NEW","start":"2026-12-13T23:00:00+08:00","end":"2026-12-14T00:40:00+08:00","value":4,"warnings":[],"start_refs":["模拟-NEW-23:00-1"],"end_refs":["模拟-NEW-00:40-1"]}],"write_allowed":false},{"row_key":"15dc1170cadfb22a9b2a0eec","shop":"演示店","room":"A","business_date":"2026-12-13","shift":"A3","host_key":"主播丙","plan_start":"2026-12-13T23:00:00+08:00","plan_end":"2026-12-14T00:40:00+08:00","actual_start":"2026-12-13T23:00:00+08:00","actual_end":"2026-12-14T00:40:00+08:00","start_evidence":"模拟交接：23:00","end_evidence":"模拟交接：00:40","metric":"spend","source":"虚构千川手工记录","scope":"同帐号同场累计","unit":"元","value":null,"known_partial_amount":null,"status":"PENDING","warnings":["MISSING_EXACT_SNAPSHOT"],"segments":[{"session":"NEW","start":"2026-12-13T23:00:00+08:00","end":"2026-12-14T00:40:00+08:00","value":null,"warnings":["MISSING_EXACT_SNAPSHOT"],"start_refs":[],"end_refs":["模拟-NEW-00:40-2"]}],"write_allowed":false}],"issues":[],"input_sha256":"687b168cca28eb2bc3ca504d42079ad914dcee873b62af556170c3d4a19f80ec"}</script>
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const arr=v=>Array.isArray(v)?v:[], obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const txt=(v,na='待核')=>typeof v==='string'||typeof v==='number'?String(v).trim()||na:na;
+const isnum=v=>(typeof v==='number'&&Number.isFinite(v)&&v>=0)||(typeof v==='string'&&/^\d+(?:\.\d+)?$/.test(v));
+const metrics=['gmv','followers','spend'], names={gmv:'成交额',followers:'新增粉丝',spend:'投放消耗'};
+const named=m=>metrics.includes(m)?names[m]:'未识别指标';
+function money(x,m='gmv',na='—'){
+ if(!isnum(x))return na;
+ let [a,b='']=String(x).split('.');
+ if((m==='followers'&&Number(b)!==0)||(m!=='followers'&&b.length>2&&Number(b.slice(2))!==0))return na;
+ return a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(m==='followers'?'':'.'+(b+'00').slice(0,2));
+}
+function ts(s,style='dt'){
+ if(!s||typeof s!=='string')return '待核';
+ const a=s.match(/^(\d{4})[-/](\d{2})[-/](\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+ if(!a)return '待核';
+ let [,y,mo,d,h,m,sec]=a;
+ if(/(Z|[+-]\d\d:\d\d)$/.test(s)){
+  const n=Date.parse(s);if(!Number.isFinite(n))return '待核';
+  const u=new Date(n+8*3600000).toISOString();
+  y=u.slice(0,4);mo=u.slice(5,7);d=u.slice(8,10);h=u.slice(11,13);m=u.slice(14,16);sec=sec?u.slice(17,19):null;
+ }
+ const day=mo+'/'+d,time=h+':'+m;
+ return style==='day'?day:style==='time'?time:style==='full'?y+'/'+day+' '+time+(sec?':'+sec:''):style==='sec'?day+' '+time+(sec?':'+sec:''):day+' '+time;
+}
+const period=(a,b)=>ts(a)+' 至 '+(b?ts(b,ts(a,'day')===ts(b,'day')?'time':'dt'):'结束待核');
+const tag=(v,c='')=>'<span class="tag '+c+'">'+esc(v)+'</span>';
+const info=(a,b)=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>';
+const empty=(a,b='')=>'<div class="empty"><strong>'+esc(a)+'</strong>'+esc(b)+'</div>';
+const heading=(a,b='')=>'<div class="head"><h2>'+esc(a)+'</h2>'+b+'</div>';
+const product=(x,m)=>isnum(x)?(m==='followers'?money(x,m)+' 人':'¥'+money(x,m)):'待核';
+const statusLabels={CACHED:'缓存',CLOCK_REVIEW:'时间待核',MISSING_EXACT_SNAPSHOT:'缺少准确时点读数',BOUNDARY_CONFLICT:'边界读数冲突',INTERIOR_CONFLICT:'区间读数冲突',CUMULATIVE_DECREASE:'累计数回落',SERIES_CUMULATIVE_DECREASE:'累计数回落',SESSION_END_NOT_CONFIRMED:'未确认下播',ROOM_IDENTITY_NOT_VERIFIED:'房间身份待核',ACTUAL_SHIFT_BOUNDARY_NOT_CONFIRMED:'缺少实际交班凭证',SESSION_COVERAGE_UNVERIFIED:'场次覆盖不完整',NO_SESSION_OVERLAP:'未匹配场次',HOST_OVERLAP:'主播时段重叠',SESSION_OVERLAP:'直播场次重叠',UNBOUND_OBSERVATION:'读数未关联场次',CLOCK_ORDER:'统计、采集或展示时间倒置',OUTSIDE_SESSION:'读数超出场次',EVIDENCE_CONFLICT:'同一凭证内容冲突',STALE:'超出时效',ENDED:'已结束',UNKNOWN:'时效待核',WITHIN_WINDOW:'在时效内',REVIEW:'待复核',OK:'已留存',PENDING:'待核',NOT_VERIFIED:'未验证',LIVE_READBACK_CONFIRMED:'实读有推进',METRIC_REVIEW:'指标待核',SYNTHETIC:'模拟',DEMO_CALCULATED:'模拟已算',HUMAN_REVIEW:'待人工复核'};
+const words=v=>typeof v==='string'&&Object.prototype.hasOwnProperty.call(statusLabels,v)?statusLabels[v]:txt(v);
+const notes=xs=>Array.from(new Set(arr(xs).map(words))).join('、');
+const modeLabel={synthetic:'模拟数据',historical:'历史回放',authorized_observations:'授权读数副本'};
+const key=r=>JSON.stringify([r.shop,r.room]);
+const skey=x=>JSON.stringify([x.metric,x.source,x.scope,x.unit]);
+const local=/^https?:$/.test(location.protocol)&&['127.0.0.1','localhost','[::1]'].includes(location.hostname);
+const MAX=8*1024*1024;
+let report=null,historyData=null,origin=local?'server':'seed',revision='',loaded='',status='loading',trial=false,chosen='',sid='',screen='home',show='all',roomList=[],sessionList=[],watchN=0,serial=0,inFlight=false,importN=0,following=true,downloading=false,lastWarn='',lastGoodAt='',hasSeed=false,limit=20;
+let fileSeed=null,activeImport=null;
+const bootFallback=$('view').innerHTML;
+function normalize(data){
+ if(!obj(data))throw Error('请选择核算报告 JSON。');
+ let r=data,hist=null;
+ if(data.mode==='historical_only'){
+  r=data.p01;
+  if(!obj(r)||r.mode!=='historical'||!Array.isArray(r.current)||r.current.length!==1)throw Error('历史报告未能对应唯一房间。');
+  hist={...r.current[0],checked_until:data.work_checked_until,source_receipt:data.source_id,totals:data.totals,sessions:data.sessions,gap:data.j10_boundary_review};
+ }else if(data.report){r=data.report;hist=data.history;}
+ if(!obj(r)||!['synthetic','historical','authorized_observations'].includes(r.mode)||r.write_allowed!==false||ts(r.asof)==='待核')throw Error('需要只读版「核算与证据.json」或历史回放报告。');
+ for(const k of ['current','snapshots','session_totals','draft','hourly','issues']){
+  if(!Array.isArray(r[k])||r[k].length>25000||r[k].some(x=>!obj(x)||typeof x.shop!=='string'||!x.shop.trim()||typeof x.room!=='string'||!x.room.trim()))throw Error('报告缺少有效的房间或数据表，请保留原始结构。');
+ }
+ if(!r.current.length||new Set(r.current.map(key)).size!==r.current.length)throw Error('房间列表为空或重复，请检查原报告。');
+ if(r.draft.some(x=>x.write_allowed===true||arr(x.segments).some(s=>!obj(s))))throw Error('班次不是只读草稿，或分段结构异常。');
+ if(r.snapshots.some(x=>arr(x.evidence).some(e=>!obj(e))))throw Error('读数证据损坏。');
+ if(hist&&(!obj(hist)||r.mode!=='historical'||!obj(hist.totals)||!Array.isArray(hist.sessions)||hist.sessions.some(x=>!obj(x))||arr(hist.gap).some(x=>!obj(x))))throw Error('历史补充数据不完整。');
+ return {r,hist:hist||null};
+}
+function context(){
+ const match=x=>key(x)===chosen;
+ const rm=roomList.find(match);
+ const hist=historyData&&match(historyData)&&report.mode==='historical'?historyData:null;
+ const inSel=x=>match(x)&&x.session===sid;
+ const snaps=report.snapshots.filter(inSel),totals=report.session_totals.filter(inSel),hours=report.hourly.filter(inSel);
+ const roomDraft=report.draft.filter(match),draft=[],unknown=[];
+ for(const row of roomDraft){
+  const all=arr(row.segments),parts=all.filter(s=>s.session===sid);
+  if(parts.length)draft.push({...row,parts,all});
+  else if(!all.length)unknown.push(row);
+ }
+ const issues=report.issues.filter(match);
+ const arch=arr(hist?.sessions).find(x=>x.session===sid);
+ const sess=sessionList.find(s=>s.session===sid)||{};
+ return {rm,hist,arch,snaps,totals,hours,roomDraft,draft,unknown,issues,sess};
+}
+function buildSelection(){
+ const counts=new Map();
+ for(const x of report.snapshots)counts.set(key(x),(counts.get(key(x))||0)+1);
+ roomList=report.current.slice().sort((a,b)=>Number(!!b.session)-Number(!!a.session)||(counts.get(key(b))||0)-(counts.get(key(a))||0));
+ if(!roomList.some(x=>key(x)===chosen)){chosen=key(roomList[0]);sid='';following=true;}
+ const active=roomList.find(x=>key(x)===chosen);
+ const map=new Map();
+ const add=x=>{if(typeof x?.session==='string'&&x.session.trim()&&!map.has(x.session))map.set(x.session,x);};
+ if(historyData&&key(historyData)===chosen)arr(historyData.sessions).forEach(add);
+ for(const name of ['session_totals','snapshots','hourly'])for(const x of report[name])if(key(x)===chosen)add(x);
+ for(const x of report.draft)if(key(x)===chosen)arr(x.segments).forEach(add);
+ if(active.session)add(active);
+ sessionList=[...map.values()].sort((a,b)=>txt(b.start,'').localeCompare(txt(a.start,'')));
+ if(following||!map.has(sid))sid=active.session&&map.has(active.session)?active.session:sessionList[0]?.session||'';
+ $('room').innerHTML=roomList.map((x,i)=>'<option value="'+i+'"'+(key(x)===chosen?' selected':'')+'>'+esc(x.shop+' · '+txt(x.label,x.room)+' ['+x.room+']')+'</option>').join('');
+ $('roomname').textContent=txt(active.label,active.shop+' · '+active.room);
+ $('session').innerHTML=sessionList.map((x,i)=>'<option value="'+i+'"'+(x.session===sid?' selected':'')+'>'+esc(x.session+' · '+period(x.start,x.end))+'</option>').join('')||'<option>没有场次</option>';
+ $('sessionname').textContent=sid?sid+(map.get(sid)?.start?' · '+ts(map.get(sid).start,'time'):''):'未匹配场次';
+ $('session').disabled=!sid;
+ $('filters').hidden=false;
+}
+function setMessage(s='',kind=''){
+ $('message').className=kind;$('message').textContent=s;$('message').hidden=!s;
+}
+function drawStatus(){
+ const cached=status==='cached'||status==='error';
+ $('mode').innerHTML=(report?tag(modeLabel[report.mode],report.mode==='synthetic'?'warn':'source'):'')+
+   tag(origin==='server'?(cached?(report?'上次有效数据':'服务异常'):status==='loading'?'待读取':'本机自动更新'):origin==='file'?'本地导入':'离线预览',cached?'bad':origin==='server'&&status==='ready'?'good':'');
+ $('asof').textContent=report?'核算至 '+ts(report.asof)+' · 北京时间':'';
+ $('origin').textContent=origin==='server'?'每 3 秒检查本机文件'+(revision?' · 版本 '+revision.slice(0,10):'')+' · 未直连平台':origin==='file'?'仅在本页读取 · 自动更新已暂停':'本页不会联网 · 可导入核算报告';
+ $('return').hidden=origin!=='file'||(!local&&!hasSeed);
+ $('return').textContent=local?'返回自动更新':'恢复演示';
+ $('refresh').disabled=inFlight;
+ $('refresh').title=origin==='server'?'刷新本机文件':origin==='file'?'重新选择文件':'重新读取演示';
+ $('refresh').setAttribute('aria-label',$('refresh').title);
+ $('foot').innerHTML=report?'<div class="split"><span>数据版本 '+esc(txt(revision||report.input_sha256||report.receipt,'未标记').slice(0,20))+'</span><span>'+(loaded?'本机载入 '+ts(loaded,'sec'):'仅本地处理')+'</span></div><p>时间按北京时区显示。数据来自文件，不直接读取直播平台，也不写入飞书。</p>':'';
+}
+function display(data,source,version='',at='',flag='ready',available=false){
+ const normalized=normalize(data);
+ report=normalized.r;historyData=normalized.hist;origin=source;revision=txt(version,'');loaded=txt(at,'');status=flag;trial=source==='server'&&flag==='ready'&&available===true;
+ buildSelection();drawStatus();render();
+}
+function uniqueFor(list,m){const f=list.filter(x=>x.metric===m);return f.length===1?f[0]:null}
+function metric(c,m){
+ const s=uniqueFor(c.snaps,m),t=uniqueFor(c.totals,m),a=c.arch;
+ const multiple=c.snaps.filter(x=>x.metric===m).length>1||c.totals.filter(x=>x.metric===m).length>1;
+ const main=m==='gmv'?a?.detail_gmv_yuan:m==='followers'?a?.detail_followers:null;
+ if(a&&isnum(main))return {v:main,at:a.last_minute_label||a.end,label:'历史明细',s,t,archive:true};
+ if(multiple)return {v:null,at:null,label:'多口径待选',s,t};
+ if(s?.metric_review||s?.status==='METRIC_REVIEW')return {v:null,at:s.latest_source_time,label:'数值冲突待核',s,t};
+ if(isnum(s?.latest_value))return {v:s.latest_value,at:s.latest_source_time,label:(s.freshness_now||s.freshness)==='STALE'?'超出时效':'统计截至',s,t};
+ if(isnum(t?.total))return {v:t.total,at:t.end,label:'整场差额',s,t};
+ return {v:null,at:null,label:'暂无可核读数',s,t};
+}
+function chart(c,m){
+ if(!m.s||m.archive||m.s.metric_review)return '';
+ const rows=c.hours.filter(x=>skey(x)===skey(m.s)&&x.at).sort((a,b)=>a.at.localeCompare(b.at));
+ const samples=rows.map(x=>({at:x.at,v:x.status==='OK'?x.value:null}));
+ if(isnum(m.v)&&m.at&&!samples.some(x=>x.at===m.at))samples.push({at:m.at,v:m.v});
+ const series=samples.sort((a,b)=>txt(a.at).localeCompare(txt(b.at))).slice(-5);
+ if(series.filter(x=>isnum(x.v)).length<2)return '';
+ const peak=Math.max(...series.map(z=>Number(z.v)||0),1);
+ return '<div class="miniChart"><div class="chartname">成交累计 · 最近 '+series.length+' 个时点（元）</div><div class="bars">'+series.map(x=>'<div class="bar"><b>'+esc(isnum(x.v)?money(x.v).replace(/\.00$/,''):'缺报')+'</b><i class="'+(!isnum(x.v)?'miss':Number(x.v)===0?'zero':'')+'" style="height:'+(isnum(x.v)?Math.max(2,Math.round(Number(x.v)*48/peak)):2)+'px"></i><span>'+ts(x.at,'time')+'</span></div>').join('')+'</div></div>';
+}
+function hero(c){
+ const g=metric(c,'gmv'),f=metric(c,'followers'),p=metric(c,'spend');
+ const caption=x=>x.label+(x.at?' '+ts(x.at,'sec'):'');
+ const isEnd=!!c.sess.end||!!c.snaps.length&&c.snaps.every(x=>x.current_status==='ENDED');
+ const state=isEnd?'已结束':c.hist?'历史快照':'未确认下播';
+ const side=(m,x)=>'<div><span class="eyebrow">'+named(m)+(m==='followers'?'（人）':'（元）')+'</span><b>'+money(x.v,m)+'</b><span class="meta">'+esc(caption(x))+'</span></div>';
+ return '<section class="hero"><div class="split"><span class="heading">'+(g.archive?'场次成交额':g.label==='整场差额'?'整场成交差额':'累计成交额')+' · GMV</span>'+tag(state,isEnd?'':'warn')+'</div><div class="big">'+(isnum(g.v)?'<small>¥</small>'+money(g.v):'待核')+'</div><div class="meta">'+esc(caption(g))+'</div>'+chart(c,g)+'<div class="footnum">'+side('followers',f)+side('spend',p)+'</div></section>';
+}
+
+function grouped(c){
+ const bucket=new Map();
+ for(const x of c.draft){
+  const k=JSON.stringify([x.shift,x.business_date,x.host_key]);
+  if(!bucket.has(k))bucket.set(k,[]);
+  bucket.get(k).push(x);
+ }
+ return Array.from(bucket.values()).map(rows=>{
+  const first=rows[0];const pending=rows.some(x=>x.status==='PENDING'||!isnum(x.value)||arr(x.warnings).length)||metrics.some(m=>rows.filter(x=>x.metric===m).length>1);
+  return {first,rows,pending,multi:rows.some(x=>x.all.length>1)};
+ }).sort((a,b)=>txt(a.first.actual_start||a.first.plan_start).localeCompare(txt(b.first.actual_start||b.first.plan_start)));
+}
+function partValue(x){return x&&x.parts.length===1&&!arr(x.parts[0].warnings).length?x.parts[0].value:null}
+function anchor(c){
+ const a=c.rm,actual=a.session&&a.actual_host?a.actual_host:null;
+ return '<section class="card">'+heading('主播交接',tag('核算时点 '+ts(report.asof,'time')))+
+ '<div class="twin"><div><span class="fine">实际主播</span><b>'+esc(txt(actual,a.session?'待核':'未确认在播'))+'</b></div><div><span class="fine">排班候选</span><b>'+esc(arr(a.planned_candidates).map(x=>txt(x)).join('、')||'暂无排班')+'</b></div></div>'+
+ '<p class="note">'+esc(a.session&&a.session!==sid?'当前记录对应场次 '+a.session+'，不归入所选场次。':'仅采信实际交接凭证，不按排班分配业绩。')+'</p></section>';
+}
+function shiftSummary(c){
+ const groups=grouped(c);
+ return '<section class="card">'+heading('本场交班记录',tag(groups.length+' 班'))+(groups.length?'<ul class="timeline">'+groups.slice(0,6).map(g=>{
+  const x=g.first,s=x.parts[0],v=partValue(uniqueFor(g.rows,'gmv'));
+  return '<li><div class="split"><span class="who">'+esc(txt(x.host_key))+'</span><strong>'+esc(product(v,'gmv'))+'</strong></div><div class="meta">'+esc(period(s.start,s.end))+(g.multi?' · 本班跨场':'')+(g.pending?' · 有待核项':'')+'</div></li>';
+ }).join('')+'</ul>':empty('本场没有可核的交班分段','未确认的读数不会直接记给排班人员。'))+
+ '<button class="cta" data-view="draft">查看自动填表<span aria-hidden="true">→</span></button></section>';
+}
+function sources(c){
+ return '<section class="card">'+heading('取数依据',tag('分指标核验'))+(c.snaps.length?c.snaps.map((s,i)=>{
+  const fresh=report.mode==='authorized_observations'?(s.freshness_now||s.freshness):s.freshness;const late=fresh==='STALE'||s.metric_review;
+  return '<details data-key="src'+i+'"><summary><span class="grow"><b>'+esc(named(s.metric))+'</b><br><span class="meta">'+esc(txt(s.source))+'</span></span>'+tag(words(fresh),late?'warn':'')+'</summary><div class="inside"><dl class="kv">'+
+  info('指标口径',txt(s.scope)) +info('最后有效读数',product(s.latest_value,s.metric))+info('统计截至',ts(s.latest_source_time,'sec'))+info('真实读数截至',report.mode==='authorized_observations'?ts(s.latest_live_source_time,'sec'):'不作实时证明')+info('读数 / 源推进',txt(s.observed)+' 次 / '+txt(s.source_advances)+' 次')+info('验证状态',report.mode==='synthetic'?'模拟':report.mode==='historical'?'历史回放':words(s.status))+'</dl>'+
+  arr(s.evidence).slice(-3).map(e=>'<div class="dialogue"><b>'+esc(product(e.value,s.metric))+'</b><dl class="kv">'+info('统计截至 S',ts(e.s,e.precision==='minute'?'dt':'sec'))+info('采集完成 C',ts(e.c,'sec'))+info('实际展示 D',ts(e.d,'sec'))+info('展示时差 D−S',isnum(e.d_minus_s_seconds)?e.d_minus_s_seconds+' 秒':e.precision==='minute'?'分钟精度，不报秒差':'待核')+info('证据代号',txt(e.ref))+'</dl></div>').join('')+'</div></details>';
+ }).join(''):empty('没有本场的采集证据'))+'<p class="note">统计时间与页面刷新分开记录。数据源时间没有推进，不算新样本。</p></section>';
+}
+function historyCard(c){
+ const h=c.hist;if(!h)return '';
+ const t=h.totals;
+ return '<section class="card">'+heading('历史核对',tag('不含未完场','source'))+
+ '<span class="fine">已结束 '+esc(txt(t.closed_session_count))+' / '+esc(txt(t.all_session_count))+' 场 · 合计成交</span><b class="metricStrong">'+esc(product(t.closed_gmv_yuan,'gmv'))+'</b>'+
+ '<p class="note">核至 '+ts(h.checked_until,'sec')+' · 分钟标签 '+esc(txt(t.minute_label_count))+' 条 · 小时 '+esc(txt(t.hour_bucket_count))+' 桶</p>'+
+ (c.arch?'<div class="dialogue"><h3>所选场次 '+esc(sid)+(c.arch.cross_midnight===true?' · 跨零点':'')+'</h3><dl class="kv">'+info('观看人数',txt(c.arch.viewers_detail))+info('明细增粉',txt(c.arch.detail_followers))+info('增粉差异',txt(c.arch.followers_difference))+info('最后分钟标签',ts(c.arch.last_minute_label))+info('缺报分钟',Array.isArray(c.arch.missing_minute_labels)?c.arch.missing_minute_labels.length:txt(c.arch.missing_minute_labels))+'</dl></div>':'')+'</section>';
+}
+function overview(c){
+ const end=c.sess.end;
+ const seg= '<div class="split" style="align-items:flex-start;margin:0 1px 12px;flex-wrap:wrap;gap:4px 8px"><b>'+esc(c.rm.shop)+' · '+esc(c.rm.room)+'</b><span class="fine">'+esc(sid?period(c.sess.start,end):'没有匹配的场次')+'</span></div>';
+ const missing=c.hours.filter(x=>x.status!=='OK').length;
+ return seg+'<div class="grid"><div class="stack">'+(sid?hero(c):'<section class="card">'+empty('未匹配直播场次','可切换房间或导入更新后的报告。')+'</section>')+
+ anchor(c)+historyCard(c)+'</div><div class="stack">'+shiftSummary(c)+sources(c)+'<button class="cta" style="margin-top:0" data-view="hour">'+esc(missing||c.issues.length?'查看 '+missing+' 项整点缺口、'+c.issues.length+' 项房间异常':'查看整点快照与异常')+'<span aria-hidden="true">→</span></button></div></div>';
+}
+function segmentCard(g,i){
+ const a=g.first;
+ return '<section class="card shift"><div class="head"><div><h2>'+esc(txt(a.host_key))+' <span class="fine">· '+esc(txt(a.shift))+'</span></h2><p class="meta" style="margin-top:4px">'+esc(period(a.parts[0].start,a.parts[0].end))+'</p></div><div class="tags">'+(g.multi?tag('跨场分段'):'')+tag(g.pending?'有待核项':report.mode==='synthetic'?'模拟已算':'待人工复核',g.pending?'warn':'good')+'</div></div>'+
+ '<div class="strip">'+metrics.map(m=>{const s=uniqueFor(g.rows,m);const v=partValue(s);const cnt=g.rows.filter(x=>x.metric===m).length;
+ return '<div><span class="fine">'+named(m)+(m==='followers'?' · 人':' · 元')+'</span><b class="'+(isnum(v)?'':'warntext')+'">'+(cnt>1?'多口径':cnt===0?'—':money(v,m,'待核'))+'</b></div>'}).join('')+'</div>'+
+ (g.pending?'<p class="note warntext">'+esc(notes(g.rows.flatMap(x=>arr(x.warnings)))||'部分指标缺数或需核对口径。')+'</p>':'')+
+ '<details data-key="detail'+i+'"><summary>查看交接与整班依据</summary><div class="inside"><dl class="kv">'+info('计划',period(a.plan_start,a.plan_end))+info('实际',period(a.actual_start,a.actual_end))+info('交接依据',txt(a.start_evidence)+' / '+txt(a.end_evidence))+'</dl>'+
+ g.rows.map(x=>'<div class="dialogue"><b>'+esc(named(x.metric))+' · 整班 '+esc(product(x.value,x.metric))+'</b><div class="meta">'+esc(txt(x.source))+' · '+esc(txt(x.scope))+'</div><dl class="kv">'+x.all.map(y=>info(txt(y.session)+' '+ts(y.start,'time')+' 至 '+ts(y.end,'time'),product(y.value,x.metric))).join('')+'</dl>'+
+ (isnum(x.known_partial_amount)?'<p class="note warntext">已知部分 '+esc(product(x.known_partial_amount,x.metric))+'，不作整班值。</p>':'')+'</div>').join('')+
+ '</div></details></section>';
+}
+function canTrial(){return local&&origin==='server'&&status==='ready'&&trial}
+function fill(c){
+ const groups=grouped(c),pending=groups.filter(g=>g.pending).length;
+ const filtered=groups.filter(g=>show==='all'||(show==='pending'?g.pending:!g.pending));
+ const stale=status==='cached'||status==='error';
+ return '<div class="stack"><section class="card">'+heading('自动填表',tag('本机试表 · 不写飞书','source'))+
+ '<p class="sub">'+esc(c.rm.shop+' · '+c.rm.room+' / '+(sid||'未定位场次'))+'</p><p class="note">本场分段按实际交班核算。跨场班次在详情里分场相加，缺少凭证的字段留空。</p>'+
+ '<div class="downloads"><button class="primary" id="xlsx" '+(canTrial()&&!downloading?'':'disabled')+'>'+(downloading?'正在生成…':'整间房 Excel')+'</button><button class="border" id="csv" '+(!c.draft.length||stale?'disabled':'')+'>本场明细 CSV</button></div>'+
+ '<p class="note">'+(stale?'源文件异常或服务中断，已暂停导出。':canTrial()?'Excel 包含本房间所有场次；CSV 包含当前场次的全部分段。':'离线可导出本场 CSV。整间房 Excel 需启动本机服务并载入有效文件。')+'</p></section>'+
+ '<div><div class="choices">'+[['all','全部',groups.length],['pending','待核',pending],['ok','有结果',groups.length-pending]].map(([k,s,n])=>'<button data-show="'+k+'" aria-pressed="'+(show===k)+'">'+s+' '+n+'</button>').join('')+'</div>'+
+ '<div class="shifts">'+(filtered.length?filtered.slice(0,limit).map(segmentCard).join(''):'<div class="card">'+empty('当前筛选没有班次',show==='all'?'待定位的记录不会按排班推测场次。':'可以切回全部班次。')+'</div>')+'</div>'+(filtered.length>limit?'<button class="cta" id="more">再显示 20 班</button>':'')+'</div>'+
+ (c.unknown.length?'<div class="card"><details data-key="unassigned"><summary>本房间未定位场次 · '+c.unknown.length+' 项</summary><p class="note">以下指标没有可归属的分段，不纳入所选场次。</p>'+c.unknown.slice(0,50).map(x=>'<div class="entry">'+esc(txt(x.host_key)+' · '+txt(x.shift)+' · '+named(x.metric))+'<p class="meta">'+esc(notes(x.warnings)||'待核')+'</p></div>').join('')+'</details></div>':'')+'</div>';
+}
+function times(c){
+ const table=new Map();
+ for(const x of c.hours){if(!table.has(x.at))table.set(x.at,[]);table.get(x.at).push(x);}
+ const sorted=Array.from(table).sort(([a],[b])=>txt(b).localeCompare(txt(a)));
+ const warnings=c.hours.filter(x=>x.status!=='OK');
+ const aged=c.snaps.filter(x=>x.metric_review||(x.freshness_now||x.freshness)==='STALE');
+ const gaps=c.hist&&sid==='J10'?arr(c.hist.gap):[];
+ const row=(when,items)=>'<tr><td>'+ts(when,'time')+'<small>'+ts(when,'day')+'</small></td>'+metrics.map(m=>{const r=uniqueFor(items,m);
+ const has=items.some(x=>x.metric===m);
+ return '<td class="'+(r?.status==='OK'?'':'warntext')+'">'+(r?.status==='OK'?money(r.value,m,'缺报'):!has?'—':!r?'多口径':r.status==='MISSING_EXACT_SNAPSHOT'?'缺报':'待核')+'</td>'}).join('')+'</tr>';
+ return '<div class="grid"><div class="stack"><section class="card">'+heading('整点快照',tag(sorted.length+' 个时点'))+
+ '<p class="fine">'+esc(c.rm.shop+' · '+c.rm.room+' / '+(sid||'暂无场次'))+'</p>'+
+ (sorted.length?'<table class="narrowtable" style="margin-top:12px"><thead><tr><th>北京时间</th><th>成交 / 元</th><th>增粉 / 人</th><th>消耗 / 元</th></tr></thead><tbody>'+sorted.slice(0,limit).map(([a,b])=>row(a,b)).join('')+'</tbody></table>'+(sorted.length>limit?'<button class="cta" id="more">再显示 20 个时点</button>':''):empty('没有整点读数'))+
+ '<p class="note">0 是已核零值，缺报不补 0。破折号表示未提供该口径。只看整点累计，不把不同时点相加。</p></section>'+
+ (gaps.length?'<section class="card">'+heading('J10 历史分钟核对')+gaps.slice(0,60).map(x=>'<div class="entry"><b>'+esc(txt(x.minute))+'</b><div class="sub">'+esc('成交 '+product(x.gmv_yuan,'gmv')+' · 增粉 '+product(x.followers,'followers')+' · '+words(x.state))+'</div></div>').join('')+'</section>':'')+'</div>'+
+ '<div class="stack"><section class="card">'+heading('本场数据缺口',tag((warnings.length+aged.length)+' 项',warnings.length||aged.length?'warn':'good'))+
+ (warnings.length||aged.length?aged.concat(warnings).slice(0,60).map(x=>'<div class="entry"><div class="split"><b>'+esc(named(x.metric))+'</b><span class="meta">'+ts(x.at||x.latest_source_time)+'</span></div><p class="fine">'+esc(words(x.metric_review?'METRIC_REVIEW':x.freshness_now||x.freshness||x.status)+' · '+txt(x.source))+'</p></div>').join(''):empty('未标出额外缺口','仅对已提供的数据做检查。'))+'</section>'+
+ '<section class="card">'+heading('房间异常',tag(c.issues.length+' 项',c.issues.length?'bad':''))+'<p class="meta">房间级异常包含本房间所有场次。</p>'+
+ (c.issues.length?c.issues.slice(0,80).map(x=>'<div class="entry"><b>'+esc(words(x.code))+'</b><p class="fine">'+esc(txt(x.detail,'未提供详情'))+'</p></div>').join(''):empty('本次报告没有房间异常'))+'</section></div></div>';
+}
+function render(){
+ if(!report)return;
+ const open=new Set([...document.querySelectorAll('details[open]')].map(d=>d.dataset.key));
+ const c=context();
+ $('view').innerHTML=screen==='draft'?fill(c):screen==='hour'?times(c):overview(c);
+ document.querySelectorAll('details').forEach(x=>{if(open.has(x.dataset.key))x.open=true;});
+ document.querySelectorAll('nav [data-view]').forEach(x=>{if(x.dataset.view===screen)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+}
+
+function saveBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function csvCell(v){
+ let s=String(v??'').replace(/\0/g,'');
+ if(/^[\s\uFEFF\u200B-\u200F]*[=+\-@＝＋－＠]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+function toCSV(c){
+ const rows=[['数据类型','店铺','房间','场次','业务日','班次','主播代号','本段开始','本段结束','指标','单位','来源','口径','本场分段值','分段状态','整班状态','证据代号','写回许可']];
+ for(const x of c.draft)for(const p of x.parts){
+ const ok=isnum(p.value)&&!arr(p.warnings).length;
+ rows.push([modeLabel[report.mode],x.shop,x.room,p.session,x.business_date,x.shift,x.host_key,p.start,p.end,named(x.metric),x.unit,x.source,x.scope,ok?p.value:'',ok?'分段有值':notes(p.warnings)||'待核',notes(x.warnings)||words(x.status),[...arr(p.start_refs),...arr(p.end_refs)].join(' / '),'否']);
+ }
+ return '\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n';
+}
+async function excel(){
+ if(!canTrial()||downloading)return;
+ const rm=context().rm,rev=revision,sel=chosen;
+ downloading=true;render();
+ try{
+  const params=new URLSearchParams({room:rm.room,shop:rm.shop});
+  const res=await fetch('/api/trial.xlsx?'+params,{cache:'no-store',redirect:'error',credentials:'same-origin'});
+  if(!res.ok||!String(res.headers.get('content-type')).includes('spreadsheetml'))throw Error('试表未生成。请刷新并核对本机文件。');
+  const body=await res.blob();
+  const src=res.headers.get('content-disposition')||'';
+  if(!canTrial()||revision!==rev||sel!==chosen||(src&&rev&&!src.includes(rev)))throw Error('版本或房间已变化，请在当前看板重新导出。');
+  saveBlob(body,'TCL-整间房试表.xlsx');setMessage('已生成本机 Excel 试表，未写入飞书。','success');
+ }catch(e){setMessage(e.message||'无法读取试表，请检查本机服务。','error')}
+ finally{downloading=false;render()}
+}
+function offline(){
+ try{
+ const data=JSON.parse($('seed').textContent);
+ fileSeed=data;hasSeed=true;display(data,'seed');setMessage('');
+ }catch{
+ status='error';$('view').innerHTML=bootFallback;setMessage('内置报告未载入。可用右上角「导入」选择核算报告；下方保留预览。','error');drawStatus();
+ }
+}
+function retryControl(){
+ if(origin==='server'&&!report)$('view').innerHTML=bootFallback;
+}
+let lastMarker='';
+async function poll(manual=false){
+ if(!local||origin!=='server'||inFlight)return;
+ const id=serial;
+ inFlight=true;drawStatus();
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),7500);
+ try{
+  const res=await fetch('/api/state',{cache:'no-store',credentials:'same-origin',redirect:'error',signal:ctl.signal});
+  if(!res.ok)throw Error('本机服务暂时不可用。');
+  const state=await res.json();
+  if(id!==serial||origin!=='server')return;
+  if(!state.ok||!state.report||!['ready','cached'].includes(state.status))throw Error(txt(state.message,'读数文件不可用。'));
+  const stamp=JSON.stringify([state.revision,state.status,state.trial_available,state.message,arr(state.report.snapshots).map(x=>x?.freshness_now)]);
+  if(lastMarker!==stamp||manual||status==='error'||!report){
+   display(state,'server',state.revision,state.loaded_at,state.status,state.trial_available);
+   lastMarker=stamp;
+   setMessage(state.status==='cached'?txt(state.message,'正在显示上次有效结果。'):manual?'已重新读取本机文件。':'',state.status==='cached'?'error':'success');
+  }
+ }catch(e){
+  if(id!==serial||origin!=='server')return;
+  const changed=status!=='error';status='error';trial=false;lastMarker='';
+  if(changed||manual){setMessage('本机文件读取失败。'+(report?'保留上次有效结果，已暂停导出。':'')+' 将自动重试。','error');if(report)render();else retryControl()}
+ }finally{clearTimeout(timer);if(id===serial){inFlight=false;drawStatus()}}
+}
+function interrupt(){serial++;inFlight=false;lastMarker=''}
+$('file').addEventListener('change',async ev=>{
+ const file=ev.target.files[0];ev.target.value='';if(!file)return;
+ const id=++importN;
+ try{
+ if(file.size>MAX)throw Error('报告超过 8 MiB，请按房间或日期拆分。');
+ const data=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+ if(id!==importN)return;
+ normalize(data);interrupt();following=true;chosen='';sid='';limit=20;show='all';display(data,'file');setMessage('已在本页载入本地报告。文件不会上传。','success');
+ }catch(e){if(id===importN)setMessage((e instanceof SyntaxError?'JSON 内容无效，请选择原始核算报告。':e.message)+' 原视图已保留。','error')}
+});
+$('return').onclick=()=>{interrupt();importN++;chosen='';sid='';following=true;show='all';limit=20;if(local){
+ report=null;historyData=null;origin='server';trial=false;revision='';status='loading';loaded='';$('filters').hidden=true;$('view').innerHTML=bootFallback;setMessage('');poll(true);
+ }else if(hasSeed){display(fileSeed,'seed');setMessage('')}};
+$('refresh').onclick=()=>{if(origin==='server')poll(true);else if(origin==='file'||!hasSeed)$('file').click();else{display(fileSeed,'seed');setMessage('已重新读取内置演示。','success')}};
+$('room').onchange=()=>{const x=roomList[Number($('room').value)];if(!x)return;chosen=key(x);sid='';following=true;show='all';limit=20;buildSelection();render()};
+$('session').onchange=()=>{const x=sessionList[Number($('session').value)];if(!x)return;sid=x.session;following=false;show='all';limit=20;buildSelection();render()};
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.view){screen=b.dataset.view;show='all';limit=20;render();window.scrollTo(0,0);return}
+ if(!report)return;
+ if(b.dataset.show){show=b.dataset.show;limit=20;render();return}
+ if(b.id==='xlsx')excel();
+ if(b.id==='more'){limit+=20;render()}
+ if(b.id==='csv'&&status==='ready'){saveBlob(new Blob([toCSV(context())],{type:'text/csv;charset=utf-8'}),'TCL-本场分段.csv');setMessage('本场 CSV 已生成，缺报项保留空白。','success')}
+});
+$('topcontrols').hidden=false;$('mainnav').hidden=false;
+if(local){poll();setInterval(()=>{if(!document.hidden&&origin==='server')poll()},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}else offline();
+</script>
+</body>
+</html>

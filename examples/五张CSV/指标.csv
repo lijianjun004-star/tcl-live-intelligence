@@ -1,0 +1,5 @@
+﻿shop,room,metric,source,scope,unit,fresh_seconds
+演示店,A,gmv,虚构罗盘导出,同场累计成交,元,60
+演示店,A,followers,虚构罗盘导出,同场累计新增粉丝,人,60
+演示店,A,spend,虚构千川手工记录,同帐号同场累计,元,60
+另一个演示店,A,gmv,虚构罗盘导出,同场累计成交,元,60

@@ -1,0 +1,978 @@
+{
+  "receipt": "FS-20261214-01-P01",
+  "mode": "synthetic",
+  "asof": "2026-12-14T01:00:00+08:00",
+  "write_allowed": false,
+  "current": [
+    {
+      "shop": "另一个演示店",
+      "room": "A",
+      "label": "演示：同名房号，另一个店",
+      "planned_candidates": [],
+      "actual_host": null,
+      "session": null,
+      "status": "PENDING",
+      "session_status": "NOT_CONFIRMED",
+      "mode": "synthetic"
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "label": "演示：家电店 A 房",
+      "planned_candidates": [],
+      "actual_host": null,
+      "session": null,
+      "status": "PENDING",
+      "session_status": "NOT_CONFIRMED",
+      "mode": "synthetic"
+    }
+  ],
+  "snapshots": [
+    {
+      "shop": "另一个演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "observed": 2,
+      "live_observed": 0,
+      "count_with_advancing_s": 0,
+      "source_advances": 0,
+      "freshness_limit_s": 60,
+      "status": "SYNTHETIC",
+      "latest_value": "123.00",
+      "latest_source_time": "2026-12-14T00:40:00+08:00",
+      "age_s": 1200,
+      "latest_live_source_time": null,
+      "latest_live_value": null,
+      "live_age_s": null,
+      "metric_review": false,
+      "current_status": "ENDED",
+      "freshness": "ENDED",
+      "evidence": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "observed": 4,
+      "live_observed": 0,
+      "count_with_advancing_s": 0,
+      "source_advances": 0,
+      "freshness_limit_s": 60,
+      "status": "SYNTHETIC",
+      "latest_value": "420.00",
+      "latest_source_time": "2026-12-14T00:40:00+08:00",
+      "age_s": 1200,
+      "latest_live_source_time": null,
+      "latest_live_value": null,
+      "live_age_s": null,
+      "metric_review": false,
+      "current_status": "ENDED",
+      "freshness": "ENDED",
+      "evidence": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "observed": 4,
+      "live_observed": 0,
+      "count_with_advancing_s": 0,
+      "source_advances": 0,
+      "freshness_limit_s": 60,
+      "status": "SYNTHETIC",
+      "latest_value": 7,
+      "latest_source_time": "2026-12-14T00:40:00+08:00",
+      "age_s": 1200,
+      "latest_live_source_time": null,
+      "latest_live_value": null,
+      "live_age_s": null,
+      "metric_review": false,
+      "current_status": "ENDED",
+      "freshness": "ENDED",
+      "evidence": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "observed": 4,
+      "live_observed": 0,
+      "count_with_advancing_s": 0,
+      "source_advances": 0,
+      "freshness_limit_s": 60,
+      "status": "SYNTHETIC",
+      "latest_value": "50.00",
+      "latest_source_time": "2026-12-14T00:40:00+08:00",
+      "age_s": 1200,
+      "latest_live_source_time": null,
+      "latest_live_value": null,
+      "live_age_s": null,
+      "metric_review": false,
+      "current_status": "ENDED",
+      "freshness": "ENDED",
+      "evidence": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "observed": 4,
+      "live_observed": 0,
+      "count_with_advancing_s": 0,
+      "source_advances": 0,
+      "freshness_limit_s": 60,
+      "status": "SYNTHETIC",
+      "latest_value": "650.00",
+      "latest_source_time": "2026-12-13T22:30:00+08:00",
+      "age_s": 9000,
+      "latest_live_source_time": null,
+      "latest_live_value": null,
+      "live_age_s": null,
+      "metric_review": false,
+      "current_status": "ENDED",
+      "freshness": "ENDED",
+      "evidence": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "observed": 4,
+      "live_observed": 0,
+      "count_with_advancing_s": 0,
+      "source_advances": 0,
+      "freshness_limit_s": 60,
+      "status": "SYNTHETIC",
+      "latest_value": 15,
+      "latest_source_time": "2026-12-13T22:30:00+08:00",
+      "age_s": 9000,
+      "latest_live_source_time": null,
+      "latest_live_value": null,
+      "live_age_s": null,
+      "metric_review": false,
+      "current_status": "ENDED",
+      "freshness": "ENDED",
+      "evidence": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "observed": 4,
+      "live_observed": 0,
+      "count_with_advancing_s": 0,
+      "source_advances": 0,
+      "freshness_limit_s": 60,
+      "status": "SYNTHETIC",
+      "latest_value": "40.00",
+      "latest_source_time": "2026-12-13T22:30:00+08:00",
+      "age_s": 9000,
+      "latest_live_source_time": null,
+      "latest_live_value": null,
+      "live_age_s": null,
+      "metric_review": false,
+      "current_status": "ENDED",
+      "freshness": "ENDED",
+      "evidence": []
+    }
+  ],
+  "hourly": [
+    {
+      "shop": "另一个演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "at": "2026-12-13T23:00:00+08:00",
+      "value": null,
+      "status": "MISSING_EXACT_SNAPSHOT",
+      "evidence": []
+    },
+    {
+      "shop": "另一个演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "at": "2026-12-14T00:00:00+08:00",
+      "value": null,
+      "status": "MISSING_EXACT_SNAPSHOT",
+      "evidence": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "at": "2026-12-13T23:00:00+08:00",
+      "value": "180.00",
+      "status": "OK",
+      "evidence": [
+        "模拟-NEW-23:00-0"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "at": "2026-12-14T00:00:00+08:00",
+      "value": "310.00",
+      "status": "OK",
+      "evidence": [
+        "模拟-NEW-00:00-0"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "at": "2026-12-13T23:00:00+08:00",
+      "value": 3,
+      "status": "OK",
+      "evidence": [
+        "模拟-NEW-23:00-1"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "at": "2026-12-14T00:00:00+08:00",
+      "value": 5,
+      "status": "OK",
+      "evidence": [
+        "模拟-NEW-00:00-1"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "at": "2026-12-13T23:00:00+08:00",
+      "value": null,
+      "status": "MISSING_EXACT_SNAPSHOT",
+      "evidence": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "at": "2026-12-14T00:00:00+08:00",
+      "value": "33.00",
+      "status": "OK",
+      "evidence": [
+        "模拟-NEW-00:00-2"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "at": "2026-12-13T20:00:00+08:00",
+      "value": "0.00",
+      "status": "OK",
+      "evidence": [
+        "模拟-OLD-20:00-0"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "at": "2026-12-13T21:00:00+08:00",
+      "value": "500.00",
+      "status": "OK",
+      "evidence": [
+        "模拟-OLD-21:00-0"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "at": "2026-12-13T22:00:00+08:00",
+      "value": "550.00",
+      "status": "OK",
+      "evidence": [
+        "模拟-OLD-22:00-0"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "at": "2026-12-13T20:00:00+08:00",
+      "value": 0,
+      "status": "OK",
+      "evidence": [
+        "模拟-OLD-20:00-1"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "at": "2026-12-13T21:00:00+08:00",
+      "value": 10,
+      "status": "OK",
+      "evidence": [
+        "模拟-OLD-21:00-1"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "at": "2026-12-13T22:00:00+08:00",
+      "value": 12,
+      "status": "OK",
+      "evidence": [
+        "模拟-OLD-22:00-1"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "at": "2026-12-13T20:00:00+08:00",
+      "value": "0.00",
+      "status": "OK",
+      "evidence": [
+        "模拟-OLD-20:00-2"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "at": "2026-12-13T21:00:00+08:00",
+      "value": "0.00",
+      "status": "OK",
+      "evidence": [
+        "模拟-OLD-21:00-2"
+      ]
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "at": "2026-12-13T22:00:00+08:00",
+      "value": "35.00",
+      "status": "OK",
+      "evidence": [
+        "模拟-OLD-22:00-2"
+      ]
+    }
+  ],
+  "session_totals": [
+    {
+      "shop": "另一个演示店",
+      "room": "A",
+      "session": "NEW",
+      "start": "2026-12-13T22:40:00+08:00",
+      "end": "2026-12-14T00:40:00+08:00",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "total": "33.00",
+      "warnings": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "start": "2026-12-13T22:40:00+08:00",
+      "end": "2026-12-14T00:40:00+08:00",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "total": "420.00",
+      "warnings": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "start": "2026-12-13T22:40:00+08:00",
+      "end": "2026-12-14T00:40:00+08:00",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "total": 7,
+      "warnings": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "NEW",
+      "start": "2026-12-13T22:40:00+08:00",
+      "end": "2026-12-14T00:40:00+08:00",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "total": "50.00",
+      "warnings": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "start": "2026-12-13T20:00:00+08:00",
+      "end": "2026-12-13T22:30:00+08:00",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "total": "650.00",
+      "warnings": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "start": "2026-12-13T20:00:00+08:00",
+      "end": "2026-12-13T22:30:00+08:00",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "total": 15,
+      "warnings": []
+    },
+    {
+      "shop": "演示店",
+      "room": "A",
+      "session": "OLD",
+      "start": "2026-12-13T20:00:00+08:00",
+      "end": "2026-12-13T22:30:00+08:00",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "total": "40.00",
+      "warnings": []
+    }
+  ],
+  "draft": [
+    {
+      "row_key": "553755f9f14c4e3b8d9a1846",
+      "shop": "另一个演示店",
+      "room": "A",
+      "business_date": "2026-12-13",
+      "shift": "A3",
+      "host_key": "主播丙",
+      "plan_start": "2026-12-13T22:40:00+08:00",
+      "plan_end": "2026-12-14T00:40:00+08:00",
+      "actual_start": "2026-12-13T22:40:00+08:00",
+      "actual_end": "2026-12-14T00:40:00+08:00",
+      "start_evidence": "模拟交接：22:40",
+      "end_evidence": "模拟交接：00:40",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "value": "33.00",
+      "known_partial_amount": null,
+      "status": "DEMO_CALCULATED",
+      "warnings": [],
+      "segments": [
+        {
+          "session": "NEW",
+          "start": "2026-12-13T22:40:00+08:00",
+          "end": "2026-12-14T00:40:00+08:00",
+          "value": "33.00",
+          "warnings": [],
+          "start_refs": [
+            "异店模拟-22:40"
+          ],
+          "end_refs": [
+            "异店模拟-00:40"
+          ]
+        }
+      ],
+      "write_allowed": false
+    },
+    {
+      "row_key": "12e1d96517b34736cd3659b7",
+      "shop": "演示店",
+      "room": "A",
+      "business_date": "2026-12-13",
+      "shift": "A1",
+      "host_key": "主播甲",
+      "plan_start": "2026-12-13T20:00:00+08:00",
+      "plan_end": "2026-12-13T21:00:00+08:00",
+      "actual_start": "2026-12-13T20:00:00+08:00",
+      "actual_end": "2026-12-13T21:00:00+08:00",
+      "start_evidence": "模拟交接：20:00",
+      "end_evidence": "模拟交接：21:00",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "value": "500.00",
+      "known_partial_amount": null,
+      "status": "DEMO_CALCULATED",
+      "warnings": [],
+      "segments": [
+        {
+          "session": "OLD",
+          "start": "2026-12-13T20:00:00+08:00",
+          "end": "2026-12-13T21:00:00+08:00",
+          "value": "500.00",
+          "warnings": [],
+          "start_refs": [
+            "模拟-OLD-20:00-0"
+          ],
+          "end_refs": [
+            "模拟-OLD-21:00-0"
+          ]
+        }
+      ],
+      "write_allowed": false
+    },
+    {
+      "row_key": "53c729acb694b39dd7857446",
+      "shop": "演示店",
+      "room": "A",
+      "business_date": "2026-12-13",
+      "shift": "A1",
+      "host_key": "主播甲",
+      "plan_start": "2026-12-13T20:00:00+08:00",
+      "plan_end": "2026-12-13T21:00:00+08:00",
+      "actual_start": "2026-12-13T20:00:00+08:00",
+      "actual_end": "2026-12-13T21:00:00+08:00",
+      "start_evidence": "模拟交接：20:00",
+      "end_evidence": "模拟交接：21:00",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "value": 10,
+      "known_partial_amount": null,
+      "status": "DEMO_CALCULATED",
+      "warnings": [],
+      "segments": [
+        {
+          "session": "OLD",
+          "start": "2026-12-13T20:00:00+08:00",
+          "end": "2026-12-13T21:00:00+08:00",
+          "value": 10,
+          "warnings": [],
+          "start_refs": [
+            "模拟-OLD-20:00-1"
+          ],
+          "end_refs": [
+            "模拟-OLD-21:00-1"
+          ]
+        }
+      ],
+      "write_allowed": false
+    },
+    {
+      "row_key": "40b498e246540e392ae922c5",
+      "shop": "演示店",
+      "room": "A",
+      "business_date": "2026-12-13",
+      "shift": "A1",
+      "host_key": "主播甲",
+      "plan_start": "2026-12-13T20:00:00+08:00",
+      "plan_end": "2026-12-13T21:00:00+08:00",
+      "actual_start": "2026-12-13T20:00:00+08:00",
+      "actual_end": "2026-12-13T21:00:00+08:00",
+      "start_evidence": "模拟交接：20:00",
+      "end_evidence": "模拟交接：21:00",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "value": "0.00",
+      "known_partial_amount": null,
+      "status": "DEMO_CALCULATED",
+      "warnings": [],
+      "segments": [
+        {
+          "session": "OLD",
+          "start": "2026-12-13T20:00:00+08:00",
+          "end": "2026-12-13T21:00:00+08:00",
+          "value": "0.00",
+          "warnings": [],
+          "start_refs": [
+            "模拟-OLD-20:00-2"
+          ],
+          "end_refs": [
+            "模拟-OLD-21:00-2"
+          ]
+        }
+      ],
+      "write_allowed": false
+    },
+    {
+      "row_key": "d026a01266cc64798dd73030",
+      "shop": "演示店",
+      "room": "A",
+      "business_date": "2026-12-13",
+      "shift": "A2",
+      "host_key": "主播乙",
+      "plan_start": "2026-12-13T21:00:00+08:00",
+      "plan_end": "2026-12-13T23:00:00+08:00",
+      "actual_start": "2026-12-13T21:00:00+08:00",
+      "actual_end": "2026-12-13T23:00:00+08:00",
+      "start_evidence": "模拟交接：21:00",
+      "end_evidence": "模拟交接：23:00",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "value": "330.00",
+      "known_partial_amount": null,
+      "status": "DEMO_CALCULATED",
+      "warnings": [],
+      "segments": [
+        {
+          "session": "OLD",
+          "start": "2026-12-13T21:00:00+08:00",
+          "end": "2026-12-13T22:30:00+08:00",
+          "value": "150.00",
+          "warnings": [],
+          "start_refs": [
+            "模拟-OLD-21:00-0"
+          ],
+          "end_refs": [
+            "模拟-OLD-22:30-0"
+          ]
+        },
+        {
+          "session": "NEW",
+          "start": "2026-12-13T22:40:00+08:00",
+          "end": "2026-12-13T23:00:00+08:00",
+          "value": "180.00",
+          "warnings": [],
+          "start_refs": [
+            "模拟-NEW-22:40-0"
+          ],
+          "end_refs": [
+            "模拟-NEW-23:00-0"
+          ]
+        }
+      ],
+      "write_allowed": false
+    },
+    {
+      "row_key": "c491ed258bfaa6d9dc85d3b4",
+      "shop": "演示店",
+      "room": "A",
+      "business_date": "2026-12-13",
+      "shift": "A2",
+      "host_key": "主播乙",
+      "plan_start": "2026-12-13T21:00:00+08:00",
+      "plan_end": "2026-12-13T23:00:00+08:00",
+      "actual_start": "2026-12-13T21:00:00+08:00",
+      "actual_end": "2026-12-13T23:00:00+08:00",
+      "start_evidence": "模拟交接：21:00",
+      "end_evidence": "模拟交接：23:00",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "value": 8,
+      "known_partial_amount": null,
+      "status": "DEMO_CALCULATED",
+      "warnings": [],
+      "segments": [
+        {
+          "session": "OLD",
+          "start": "2026-12-13T21:00:00+08:00",
+          "end": "2026-12-13T22:30:00+08:00",
+          "value": 5,
+          "warnings": [],
+          "start_refs": [
+            "模拟-OLD-21:00-1"
+          ],
+          "end_refs": [
+            "模拟-OLD-22:30-1"
+          ]
+        },
+        {
+          "session": "NEW",
+          "start": "2026-12-13T22:40:00+08:00",
+          "end": "2026-12-13T23:00:00+08:00",
+          "value": 3,
+          "warnings": [],
+          "start_refs": [
+            "模拟-NEW-22:40-1"
+          ],
+          "end_refs": [
+            "模拟-NEW-23:00-1"
+          ]
+        }
+      ],
+      "write_allowed": false
+    },
+    {
+      "row_key": "9609e3477732114f7571410e",
+      "shop": "演示店",
+      "room": "A",
+      "business_date": "2026-12-13",
+      "shift": "A2",
+      "host_key": "主播乙",
+      "plan_start": "2026-12-13T21:00:00+08:00",
+      "plan_end": "2026-12-13T23:00:00+08:00",
+      "actual_start": "2026-12-13T21:00:00+08:00",
+      "actual_end": "2026-12-13T23:00:00+08:00",
+      "start_evidence": "模拟交接：21:00",
+      "end_evidence": "模拟交接：23:00",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "value": null,
+      "known_partial_amount": "40.00",
+      "status": "PENDING",
+      "warnings": [
+        "MISSING_EXACT_SNAPSHOT"
+      ],
+      "segments": [
+        {
+          "session": "OLD",
+          "start": "2026-12-13T21:00:00+08:00",
+          "end": "2026-12-13T22:30:00+08:00",
+          "value": "40.00",
+          "warnings": [],
+          "start_refs": [
+            "模拟-OLD-21:00-2"
+          ],
+          "end_refs": [
+            "模拟-OLD-22:30-2"
+          ]
+        },
+        {
+          "session": "NEW",
+          "start": "2026-12-13T22:40:00+08:00",
+          "end": "2026-12-13T23:00:00+08:00",
+          "value": null,
+          "warnings": [
+            "MISSING_EXACT_SNAPSHOT"
+          ],
+          "start_refs": [
+            "模拟-NEW-22:40-2"
+          ],
+          "end_refs": []
+        }
+      ],
+      "write_allowed": false
+    },
+    {
+      "row_key": "6eedf3e6769a5bdf8fbe027d",
+      "shop": "演示店",
+      "room": "A",
+      "business_date": "2026-12-13",
+      "shift": "A3",
+      "host_key": "主播丙",
+      "plan_start": "2026-12-13T23:00:00+08:00",
+      "plan_end": "2026-12-14T00:40:00+08:00",
+      "actual_start": "2026-12-13T23:00:00+08:00",
+      "actual_end": "2026-12-14T00:40:00+08:00",
+      "start_evidence": "模拟交接：23:00",
+      "end_evidence": "模拟交接：00:40",
+      "metric": "gmv",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计成交",
+      "unit": "元",
+      "value": "240.00",
+      "known_partial_amount": null,
+      "status": "DEMO_CALCULATED",
+      "warnings": [],
+      "segments": [
+        {
+          "session": "NEW",
+          "start": "2026-12-13T23:00:00+08:00",
+          "end": "2026-12-14T00:40:00+08:00",
+          "value": "240.00",
+          "warnings": [],
+          "start_refs": [
+            "模拟-NEW-23:00-0"
+          ],
+          "end_refs": [
+            "模拟-NEW-00:40-0"
+          ]
+        }
+      ],
+      "write_allowed": false
+    },
+    {
+      "row_key": "73a77d222c6d1805ec59a80c",
+      "shop": "演示店",
+      "room": "A",
+      "business_date": "2026-12-13",
+      "shift": "A3",
+      "host_key": "主播丙",
+      "plan_start": "2026-12-13T23:00:00+08:00",
+      "plan_end": "2026-12-14T00:40:00+08:00",
+      "actual_start": "2026-12-13T23:00:00+08:00",
+      "actual_end": "2026-12-14T00:40:00+08:00",
+      "start_evidence": "模拟交接：23:00",
+      "end_evidence": "模拟交接：00:40",
+      "metric": "followers",
+      "source": "虚构罗盘导出",
+      "scope": "同场累计新增粉丝",
+      "unit": "人",
+      "value": 4,
+      "known_partial_amount": null,
+      "status": "DEMO_CALCULATED",
+      "warnings": [],
+      "segments": [
+        {
+          "session": "NEW",
+          "start": "2026-12-13T23:00:00+08:00",
+          "end": "2026-12-14T00:40:00+08:00",
+          "value": 4,
+          "warnings": [],
+          "start_refs": [
+            "模拟-NEW-23:00-1"
+          ],
+          "end_refs": [
+            "模拟-NEW-00:40-1"
+          ]
+        }
+      ],
+      "write_allowed": false
+    },
+    {
+      "row_key": "15dc1170cadfb22a9b2a0eec",
+      "shop": "演示店",
+      "room": "A",
+      "business_date": "2026-12-13",
+      "shift": "A3",
+      "host_key": "主播丙",
+      "plan_start": "2026-12-13T23:00:00+08:00",
+      "plan_end": "2026-12-14T00:40:00+08:00",
+      "actual_start": "2026-12-13T23:00:00+08:00",
+      "actual_end": "2026-12-14T00:40:00+08:00",
+      "start_evidence": "模拟交接：23:00",
+      "end_evidence": "模拟交接：00:40",
+      "metric": "spend",
+      "source": "虚构千川手工记录",
+      "scope": "同帐号同场累计",
+      "unit": "元",
+      "value": null,
+      "known_partial_amount": null,
+      "status": "PENDING",
+      "warnings": [
+        "MISSING_EXACT_SNAPSHOT"
+      ],
+      "segments": [
+        {
+          "session": "NEW",
+          "start": "2026-12-13T23:00:00+08:00",
+          "end": "2026-12-14T00:40:00+08:00",
+          "value": null,
+          "warnings": [
+            "MISSING_EXACT_SNAPSHOT"
+          ],
+          "start_refs": [],
+          "end_refs": [
+            "模拟-NEW-00:40-2"
+          ]
+        }
+      ],
+      "write_allowed": false
+    }
+  ],
+  "issues": [],
+  "input_sha256": "687b168cca28eb2bc3ca504d42079ad914dcee873b62af556170c3d4a19f80ec"
+}
