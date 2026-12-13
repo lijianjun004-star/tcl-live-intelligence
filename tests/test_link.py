@@ -359,3 +359,15 @@ class Join(unittest.TestCase):
         d=[x for x in self.report["draft"] if x["shift"]=="S0"]
         self.assertTrue(all(r["actual_end"] is None and r["actual_start"] is None and
                             r["value"] is None and r["write_allowed"] is False for r in d))
+
+    def test_49_archive_source_provenance(self):
+        self.rows()
+        src=self.report["source_check"]
+        self.assertEqual(src["roster_read_ref"],self.d["roster"]["read_ref"])
+        self.assertEqual(src["valid_until"],self.d["binding"]["valid_until"])
+        self.assertEqual(src["coverage_from"],self.d["coverage"]["start"])
+        self.assertNotIn(self.d["binding"]["people"][0]["alias"],json.dumps(src,ensure_ascii=False))
+
+    def test_50_forged_get(self):
+        self.d["roster"].update(source="feishu_get")
+        self.blocked("SOURCE_PATH_MISMATCH")

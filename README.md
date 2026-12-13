@@ -26,3 +26,13 @@ python3 -B dashboard_server.py --file examples/demo-report.json
 - 同一来源、同一场、同一口径按精准边界求差。缺快照或发生冲突留空。保留确实观测到的零。
 - 当前候选拦截两种误算。待填表与时长表共用已确认起止。累计回落或读数冲突后，后续相同场次的同一指标待核。
 - 历史样本与真实映射单独保存在授权环境。项目不提供远程写入开关。
+
+### 单房间联动试用
+
+在仓库根目录执行以下命令，新输出路径必须尚未存在。
+
+```bash
+python3 -B room_link.py --input examples/one-room.synthetic.json --out /tmp/one-room-demo
+```
+
+打开输出目录的 `飞书逐班预览.csv` 或 `本地试填.xlsx`。了解已授权排班、独立交接记录、开关播明细及累计读数的接入步骤，参阅[来源与安全边界](SOURCES.md)。

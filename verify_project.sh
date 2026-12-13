@@ -18,5 +18,7 @@ python3 -B tests/astra_independent.py .
 python3 -B tests/independent_p031.py .
 python3 -B -m unittest discover -s tests -p 'test_link.py' -v
 python3 -B tests/independent_link.py .
+python3 -B tests/independent_time.py .
+python3 -B -m unittest discover -s tests -p "test_exports.py" -v
 node tests/ui_smoke.cjs
 printf 'PASS | synthetic data only | no writeback | no deployment\n'

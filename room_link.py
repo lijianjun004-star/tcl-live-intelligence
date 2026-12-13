@@ -12,6 +12,7 @@ import tempfile
 import 经营核算 as core
 from roster_readonly import Blocked,fetch_sheet,key,parse_roster,require,stamp
 from trial_xlsx import make_trial
+from approved_exports import attach
 
 TARGET="2e9e30019a4be95f9460f446930a37d9664a0aa2a4f2ffa58472d9ee71961a13"
 SOURCES={"gmv":{"buyin_detail","compass","live_board"},"followers":{"buyin_detail","compass","live_board"},
@@ -239,11 +240,16 @@ def build(doc,snapshot=None,now=None):
     report=core.calculate(payload,asof)
     rows=preview(report,plans,b,sessions)
     report["source_check"]={"mode":doc["mode"],"revision":raw["revision"],"roster_source":raw["source"],
+         "roster_read_ref":raw.get("read_ref") if raw["source"]=="authorized_copy" else None,
+         "valid_from":b["valid_from"],"valid_until":b["valid_until"],
+         "coverage_from":doc["coverage"]["start"] if ref else None,
+         "coverage_through":doc["coverage"]["through"] if ref else None,
          "mapping_ref":b["room_ref"],"plan_ref":b["roster_ref"],"account_ref":b["account_ref"],
          "sheet_approval":b["sheet"]["approval_ref"],"session_coverage_ref":ref,
          "references":{p["shift_id"]:{"cells":p["cells"],"raw_role":p["raw_role"],
                                      "start":p.get("start_evidence"),"end":p.get("end_evidence"),"exception":p.get("exception_ref")} for p in plans},
          "session_refs":{k:s["evidence"] for k,s in sessions.items()},
+         "export_refs":{table:{"sha256":v["sha256"],"approval_ref":v["approval_ref"]} for table,v in doc.get("exports",{}).items()},
          "field_mapping_refs":{ch["metric"]:ch["measure_ref"] for ch in doc["channels"]},
          "write_allowed":False}
     return report,rows
@@ -264,12 +270,15 @@ def publish(out,report,rows,digest):
         (stage/"本地试填.xlsx").write_bytes(make_trial(report))
         stage.rename(out)
 
-def run(path,out,network=False):
+def run(path,out,network=False,exports=None):
     require(not out.exists(),"OUTPUT_EXISTS")
     require(path.stat().st_size<=16*1024*1024,"TOO_LARGE")
     raw=path.read_bytes()
     doc=core.strict_json(raw.decode("utf-8-sig"))
     b,_=binding_gate(doc)
+    require(("exports" in doc)==(exports is not None),"EXPORT_ARGUMENT_MISMATCH")
+    if exports is not None:
+        attach(doc,exports)
     snap=None
     digest=sha256(raw)
     if network:
@@ -284,10 +293,11 @@ def main():
     p=argparse.ArgumentParser(description="One room | private local output | never writes to Feishu")
     p.add_argument("--input",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--exports",type=Path,help="Directory of authorized, hash-pinned CSV copies")
     p.add_argument("--feishu-read",action="store_true",help="GET one previously authorized and pinned sheet range")
     a=p.parse_args()
     try:
-        run(a.input,a.out,a.feishu_read)
+        run(a.input,a.out,a.feishu_read,a.exports)
     except Blocked as err:
         p.exit(2,"BLOCKED "+str(err)+" | no writeback\n")
     except Exception:
